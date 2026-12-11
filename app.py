@@ -95,14 +95,15 @@ def recommend(machine="", resin="", layer=None, color=""):
         recs = [r for r in prints if same_profile(r, p)]
         ok = [r for r in recs if r.get("result") == "成功"]
         bad = [r for r in recs if r.get("result") != "成功"]
+        # 提示做成结构化数据，由界面按所选语言拼句子（命令行用 hint_text 拼中文）
         hints = []
         if ok:
             last = max(ok, key=lambda r: r.get("date", ""))
-            hints.append(f"最近一次成功（{last.get('date')}，{last.get('model', '')}）：曝光 {last.get('exposure')} s，"
-                         f"底层 {last.get('bottom_exposure')} s，层厚 {last.get('layer_height')} mm")
+            hints.append({"t": "last_ok", "date": last.get("date"), "model": last.get("model", ""),
+                          "exp": last.get("exposure"), "bot": last.get("bottom_exposure"), "lh": last.get("layer_height")})
             cur = next(i for s in p["sections"] for i in s["items"] if i["key"] == "exposure")["value"]
             if last.get("exposure") not in (None, "") and abs(float(last["exposure"]) - float(cur)) > 1e-6:
-                hints.append(f"注意：推荐档曝光是 {cur} s，而你最近成功用的是 {last['exposure']} s，优先参考成功值")
+                hints.append({"t": "exp_diff", "cur": cur, "last": last["exposure"]})
         tally = {}
         for r in bad:
             for rs in r.get("reasons", []):
@@ -110,9 +111,9 @@ def recommend(machine="", resin="", layer=None, color=""):
         for rs, n in sorted(tally.items(), key=lambda x: -x[1]):
             key = REASONS.get(rs)
             fix = next((t["fix"] for t in tbl if key and key in t["symptom"]), None)
-            hints.append(f"历史失败「{rs}」×{n}" + (f" → 建议：{fix}" if fix else ""))
+            hints.append({"t": "fail", "reason": rs, "n": n, "fix": fix})
         if not recs:
-            hints.append("尚无打印记录：这套参数还没有打印验证，先打曝光测试卡")
+            hints.append({"t": "none"})
         out.append({"profile": p, "history": {"total": len(recs), "success": len(ok), "fail": len(bad),
                                               "records": sorted(recs, key=lambda r: r.get("date", ""), reverse=True)},
                     "hints": hints})
@@ -129,6 +130,18 @@ def recommend(machine="", resin="", layer=None, color=""):
             ref.setdefault(k, {**r, "colors": []})["colors"].append(r["color"])
     ref = list(ref.values())
     return {"results": out, "elegoo_reference": ref, "troubleshooting": tbl, "sources": pdata["sources"]}
+
+
+def hint_text(h):
+    """结构化提示 → 中文句子（命令行用）。"""
+    if h["t"] == "last_ok":
+        return (f"最近一次成功（{h['date']}，{h['model']}）：曝光 {h['exp']} s，"
+                f"底层 {h['bot']} s，层厚 {h['lh']} mm")
+    if h["t"] == "exp_diff":
+        return f"注意：推荐档曝光是 {h['cur']} s，而你最近成功用的是 {h['last']} s，优先参考成功值"
+    if h["t"] == "fail":
+        return f"历史失败「{h['reason']}」×{h['n']}" + (f" → 建议：{h['fix']}" if h["fix"] else "")
+    return "尚无打印记录：这套参数还没有打印验证，先打曝光测试卡"
 
 
 def add_print(rec):
@@ -189,7 +202,8 @@ class H(BaseHTTPRequestHandler):
             p = load("profiles.json")
             return self._send(200, {"machines": sorted({x["machine"] for x in p["profiles"]}),
                                     "resins": sorted({x["resin"] for x in p["profiles"]}),
-                                    "profiles": [{"id": x["id"], "label": f"{x['machine']} · {x['resin']} · {x['variant']}"}
+                                    "profiles": [{"id": x["id"], "label": f"{x['machine']} · {x['resin']} · {x['variant']}",
+                                                  "machine": x["machine"], "resin": x["resin"], "variant": x["variant"]}
                                                  for x in p["profiles"]],
                                     "reasons": list(REASONS), "unreadable": p.get("unreadable", []),
                                     "prints": len(load_prints()), "data_dir": DATA})
@@ -257,7 +271,7 @@ def print_recommend(res):
                 print(line)
         print("\n【参考】")
         for x in r["hints"]:
-            print("  - " + x)
+            print("  - " + hint_text(x))
     if res["elegoo_reference"]:
         print("\n【ELEGOO 官方表同树脂（其他机型，仅参考）】")
         for e in res["elegoo_reference"][:30]:

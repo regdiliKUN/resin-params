@@ -1,0 +1,826 @@
+{
+ "P1 Max 指南默认支撑；从 .pwss 换算，ChiTuBox 字段名各版本略有差别": {
+  "en": "Default support from the P1 Max guide; converted from .pwss. ChiTuBox field names differ slightly between versions",
+  "ja": "P1 Max ガイドのデフォルトサポート。.pwss から換算。ChiTuBox の項目名はバージョンで少し異なります"
+ },
+ "原为 Anycubic Photon Mono M7 Pro 保存的支撑预设；接触头 0.25 mm，痕迹极小，适合面部/细节件": {
+  "en": "Support preset originally saved for Anycubic Photon Mono M7 Pro; 0.25 mm contact tip leaves tiny marks, good for faces and fine details",
+  "ja": "元は Anycubic Photon Mono M7 Pro 用に保存したサポートプリセット。接触先端 0.25 mm で跡が極小、顔や細部向け"
+ },
+ "室温 25–30 ℃；冬天底层曝光加到 35 s": {
+  "en": "Room temperature 25–30 °C; in winter raise bottom exposure to 35 s",
+  "ja": "室温 25–30 ℃。冬はボトム露光を 35 秒に"
+ },
+ "已用 Cones of Calibration 定曝光：灰色 0.03 mm = 2.6 s（3.0 s 过曝）": {
+  "en": "Exposure set with Cones of Calibration: grey 0.03 mm = 2.6 s (3.0 s over-exposed)",
+  "ja": "Cones of Calibration で露光を決定：グレー 0.03 mm = 2.6 秒（3.0 秒は露光過多）"
+ },
+ "换颜色（尤其黑/半透明）要重打 Cones；建议转 180° 复测一次排除屏幕一侧偏亮": {
+  "en": "Re-print Cones when changing colour (especially black/translucent); rotate 180° and test again to rule out one bright side of the screen",
+  "ja": "色を変えたら（特に黒・半透明）Cones を再造形。180° 回転して再テストし、スクリーン片側の明るさムラを除外"
+ },
+ "收缩补偿 100.4% 下打一对方桩方孔，按实测再调 ±0.1%": {
+  "en": "Print a square peg and hole pair at 100.4% shrinkage compensation, then adjust ±0.1% based on measurement",
+  "ja": "収縮補正 100.4% で角ペグと角穴のペアを造形し、実測で ±0.1% 調整"
+ },
+ "曝光测试卡（RERF / Ameralabs Town / Cones）：2.6 s 起每档 +0.2 s 到 3.4 s，取细节清晰不发胖的一档": {
+  "en": "Exposure test (RERF / Ameralabs Town / Cones): from 2.6 s in +0.2 s steps up to 3.4 s; pick the step with crisp detail and no bloating",
+  "ja": "露光テスト（RERF / Ameralabs Town / Cones）：2.6 秒から +0.2 秒刻みで 3.4 秒まで。ディテールが鮮明で太らない段を採用"
+ },
+ "半透明": {
+  "en": "translucent",
+  "ja": "半透明"
+ },
+ "灰": {
+  "en": "grey",
+  "ja": "グレー"
+ },
+ "烟黑": {
+  "en": "smoky black",
+  "ja": "スモークブラック"
+ },
+ "白": {
+  "en": "white",
+  "ja": "白"
+ },
+ "米": {
+  "en": "beige",
+  "ja": "ベージュ"
+ },
+ "蓝": {
+  "en": "blue",
+  "ja": "青"
+ },
+ "透明": {
+  "en": "clear",
+  "ja": "クリア"
+ },
+ "黄": {
+  "en": "yellow",
+  "ja": "黄"
+ },
+ "黑": {
+  "en": "black",
+  "ja": "黒"
+ },
+ "可提高第 2 段速度，但近膜第 1 段不要超过 90 mm/min": {
+  "en": "You can raise stage-2 speed, but keep stage 1 (near the film) at or below 90 mm/min",
+  "ja": "第 2 段の速度は上げてよいが、フィルム近くの第 1 段は 90 mm/min を超えないこと"
+ },
+ "局部加中型支撑或密度提到 60–70%；接触点间距降到 1.5–2.0 mm": {
+  "en": "Add medium supports locally or raise density to 60–70%; reduce contact spacing to 1.5–2.0 mm",
+  "ja": "局所的に中サポートを追加するか密度を 60–70% に。接触点間隔を 1.5–2.0 mm に"
+ },
+ "底层曝光 +5 s；检查室温；底层第 1 段抬升保持 6 mm/min": {
+  "en": "Bottom exposure +5 s; check room temperature; keep bottom stage-1 lift at 6 mm/min",
+  "ja": "ボトム露光 +5 秒。室温を確認。ボトム第 1 段の上昇は 6 mm/min を維持"
+ },
+ "底筏加厚到 0.6–0.8 mm": {
+  "en": "Thicken the raft to 0.6–0.8 mm",
+  "ja": "ラフトを 0.6–0.8 mm に厚く"
+ },
+ "抽壳件打排液孔；注意大件抽壳后内部悬空易塌": {
+  "en": "Add drain holes to hollowed parts; large hollowed parts may have unsupported internal overhangs that collapse",
+  "ja": "中空パーツに排液穴を。大きな中空パーツは内部のオーバーハングが崩れやすいので注意"
+ },
+ "收缩补偿降 0.1%，或模型加大公差": {
+  "en": "Lower shrinkage compensation by 0.1%, or add clearance in the model",
+  "ja": "収縮補正を 0.1% 下げるか、モデル側の公差を広げる"
+ },
+ "正常曝光 +0.2 s；普通层第 1 段抬升降到 60–75 mm/min": {
+  "en": "Normal exposure +0.2 s; lower normal-layer stage-1 lift to 60–75 mm/min",
+  "ja": "通常露光 +0.2 秒。通常層第 1 段の上昇を 60–75 mm/min に"
+ },
+ "正常曝光 −0.2 s": {
+  "en": "Normal exposure −0.2 s",
+  "ja": "通常露光 −0.2 秒"
+ },
+ "2026-12-09 Cones of Calibration 曝光测试（第二次 2.6 s 合格）+ 你的切片设置截图": {
+  "en": "2026-12-09 Cones of Calibration exposure test (second run, 2.6 s passed) + your slicer settings screenshot",
+  "ja": "2026-12-09 Cones of Calibration 露光テスト（2 回目 2.6 秒で合格）＋スライス設定のスクリーンショット"
+ },
+ "ChiTuBox P1Max ABSLike3.0+ 填写指南": {
+  "en": "ChiTuBox P1Max ABSLike3.0+ setup guide",
+  "ja": "ChiTuBox P1Max ABSLike3.0+ 設定ガイド"
+ },
+ "ELEGOO 官方树脂参数表 2026-10-15（无 P1 Max，仅同类机型参考）": {
+  "en": "ELEGOO official resin settings table 2026-10-15 (no P1 Max, similar machines only)",
+  "ja": "ELEGOO 公式レジン設定表 2026-10-15（P1 Max なし、類似機種の参考のみ）"
+ },
+ "Tip 上/下端直径": {
+  "en": "Tip top/bottom diameter",
+  "ja": "先端 上/下径"
+ },
+ "Tip 长度": {
+  "en": "Tip length",
+  "ja": "先端の長さ"
+ },
+ "XY 像素": {
+  "en": "XY pixel size",
+  "ja": "XY ピクセル"
+ },
+ "上端直径": {
+  "en": "Top diameter",
+  "ja": "上端径"
+ },
+ "下端直径": {
+  "en": "Bottom diameter",
+  "ja": "下端径"
+ },
+ "中柱直径（主/次）": {
+  "en": "Middle column diameter (main/secondary)",
+  "ja": "中柱径（主/副）"
+ },
+ "光强 PWM / 底层 PWM / 图片灰度": {
+  "en": "Light PWM / bottom PWM / image grey",
+  "ja": "光強度 PWM / ボトム PWM / 画像グレー"
+ },
+ "公差补偿 / 底部公差补偿 / 蒙版": {
+  "en": "Tolerance compensation / bottom tolerance / mask",
+  "ja": "公差補正 / ボトム公差補正 / マスク"
+ },
+ "内壳支撑": {
+  "en": "Supports inside shell",
+  "ja": "シェル内サポート"
+ },
+ "分辨率 X×Y": {
+  "en": "Resolution X×Y",
+  "ja": "解像度 X×Y"
+ },
+ "厚度 / 高度": {
+  "en": "Thickness / height",
+  "ja": "厚さ / 高さ"
+ },
+ "启用 / 厚度": {
+  "en": "Enabled / thickness",
+  "ja": "有効 / 厚さ"
+ },
+ "启用 / 直径 / 角度": {
+  "en": "Enabled / diameter / angle",
+  "ja": "有効 / 直径 / 角度"
+ },
+ "吸附：直接/双点/小支柱/自动吸附": {
+  "en": "Attach: direct / double point / small pillar / auto attach",
+  "ja": "吸着：直接 / 2 点 / 小支柱 / 自動吸着"
+ },
+ "增强自动支撑模式": {
+  "en": "Enhanced auto-support mode",
+  "ja": "強化自動サポートモード"
+ },
+ "外扩偏移 / 斜边角": {
+  "en": "Outward offset / chamfer angle",
+  "ja": "外側オフセット / 面取り角"
+ },
+ "孤岛/最低点加强间距": {
+  "en": "Island / lowest-point reinforcement spacing",
+  "ja": "島・最下点の補強間隔"
+ },
+ "实际切片文件 UMesh_zuomawei6_1 (.pp1m, CHITUBOX 1.2.3, 2026-12-03)": {
+  "en": "Real slice file UMesh_zuomawei6_1 (.pp1m, CHITUBOX 1.2.3, 2026-12-03)",
+  "ja": "実際のスライスファイル UMesh_zuomawei6_1（.pp1m、CHITUBOX 1.2.3、2026-12-03）"
+ },
+ "密度": {
+  "en": "Density",
+  "ja": "密度"
+ },
+ "小支柱上/下接触深度": {
+  "en": "Small pillar top/bottom contact depth",
+  "ja": "小支柱 上/下 接触深さ"
+ },
+ "小支柱直径 / 接触直径": {
+  "en": "Small pillar diameter / contact diameter",
+  "ja": "小支柱径 / 接触径"
+ },
+ "层厚": {
+  "en": "Layer height",
+  "ja": "積層ピッチ"
+ },
+ "嵌入深度": {
+  "en": "Embed depth",
+  "ja": "埋め込み深さ"
+ },
+ "底层·近膜段（第1段）": {
+  "en": "Bottom · near-film stage (stage 1)",
+  "ja": "ボトム・フィルム近く（第 1 段）"
+ },
+ "底层·远段（第2段）": {
+  "en": "Bottom · far stage (stage 2)",
+  "ja": "ボトム・遠い段（第 2 段）"
+ },
+ "底层数": {
+  "en": "Bottom layers",
+  "ja": "ボトム層数"
+ },
+ "底层曝光": {
+  "en": "Bottom exposure",
+  "ja": "ボトム露光"
+ },
+ "底层灯灭延迟": {
+  "en": "Bottom light-off delay",
+  "ja": "ボトム消灯待ち"
+ },
+ "底盘直径 / 厚度": {
+  "en": "Base diameter / thickness",
+  "ja": "ベース径 / 厚さ"
+ },
+ "形状": {
+  "en": "Shape",
+  "ja": "形状"
+ },
+ "成型尺寸 X×Y×Z": {
+  "en": "Build volume X×Y×Z",
+  "ja": "造形サイズ X×Y×Z"
+ },
+ "抗锯齿": {
+  "en": "Anti-aliasing",
+  "ja": "アンチエイリアス"
+ },
+ "抬升前/后等待（普通层、底层）": {
+  "en": "Wait before/after lift (normal, bottom)",
+  "ja": "上昇前/後の待ち（通常層、ボトム）"
+ },
+ "指南转述的 abslike3.0+.pwsr（原文件已找不到）": {
+  "en": "abslike3.0+.pwsr as quoted in the guide (original file not found)",
+  "ja": "ガイドが転記した abslike3.0+.pwsr（元ファイルは見つからない）"
+ },
+ "指南转述的 qq大哥支撑 .pwss（原文件已找不到）": {
+  "en": "qq大哥 support .pwss as quoted in the guide (original file not found)",
+  "ja": "ガイドが転記した qq大哥 サポート .pwss（元ファイルは見つからない）"
+ },
+ "排液孔": {
+  "en": "Drain holes",
+  "ja": "排液穴"
+ },
+ "接触厚度": {
+  "en": "Contact thickness",
+  "ja": "接触厚さ"
+ },
+ "接触头形状编码": {
+  "en": "Contact tip shape code",
+  "ja": "接触先端の形状コード"
+ },
+ "接触头直径": {
+  "en": "Contact tip diameter",
+  "ja": "接触先端径"
+ },
+ "接触形状": {
+  "en": "Contact shape",
+  "ja": "接触形状"
+ },
+ "接触深度": {
+  "en": "Contact depth",
+  "ja": "接触深さ"
+ },
+ "接触点间距": {
+  "en": "Contact point spacing",
+  "ja": "接触点間隔"
+ },
+ "接触直径": {
+  "en": "Contact diameter",
+  "ja": "接触径"
+ },
+ "支撑密度": {
+  "en": "Support density",
+  "ja": "サポート密度"
+ },
+ "支撑模式 Z 抬升": {
+  "en": "Support mode Z lift",
+  "ja": "サポートモード Z 上昇"
+ },
+ "支撑间距": {
+  "en": "Support spacing",
+  "ja": "サポート間隔"
+ },
+ "收缩补偿（按模型尺寸分档）": {
+  "en": "Shrinkage compensation (by model size)",
+  "ja": "収縮補正（モデルサイズ別）"
+ },
+ "斜角 / 面积比": {
+  "en": "Bevel angle / area ratio",
+  "ja": "斜角 / 面積比"
+ },
+ "普通层·近膜段（第1段）": {
+  "en": "Normal layer · near-film stage (stage 1)",
+  "ja": "通常層・フィルム近く（第 1 段）"
+ },
+ "普通层·远段（第2段）": {
+  "en": "Normal layer · far stage (stage 2)",
+  "ja": "通常層・遠い段（第 2 段）"
+ },
+ "最大分支角度": {
+  "en": "Max branch angle",
+  "ja": "最大分岐角"
+ },
+ "最大加速度 / 智能模式": {
+  "en": "Max acceleration / intelligent mode",
+  "ja": "最大加速度 / インテリジェントモード"
+ },
+ "最大连接角": {
+  "en": "Max connection angle",
+  "ja": "最大接続角"
+ },
+ "最短支撑长度": {
+  "en": "Shortest support length",
+  "ja": "最短サポート長"
+ },
+ "机器型号": {
+  "en": "Printer model",
+  "ja": "プリンター機種"
+ },
+ "机器支持最高抗锯齿": {
+  "en": "Highest anti-aliasing supported",
+  "ja": "対応する最大アンチエイリアス"
+ },
+ "树状最大分支数": {
+  "en": "Max tree branches",
+  "ja": "ツリー最大分岐数"
+ },
+ "树脂价格": {
+  "en": "Resin price",
+  "ja": "レジン価格"
+ },
+ "树脂名称": {
+  "en": "Resin name",
+  "ja": "レジン名"
+ },
+ "树脂密度": {
+  "en": "Resin density",
+  "ja": "レジン密度"
+ },
+ "树脂类型": {
+  "en": "Resin type",
+  "ja": "レジン種類"
+ },
+ "横撑：启用 / 直径 / 宽度": {
+  "en": "Cross braces: enabled / diameter / width",
+  "ja": "横補強：有効 / 直径 / 幅"
+ },
+ "正常曝光（灰/白/米/透色）": {
+  "en": "Normal exposure (grey/white/beige/clear tint)",
+  "ja": "通常露光（グレー/白/ベージュ/透明色）"
+ },
+ "正常曝光（灰；浅色同参考）": {
+  "en": "Normal exposure (grey; light colours similar)",
+  "ja": "通常露光（グレー。明るい色も同程度）"
+ },
+ "正常曝光（黑/半透明）": {
+  "en": "Normal exposure (black/translucent)",
+  "ja": "通常露光（黒/半透明）"
+ },
+ "毛细支撑_20241107.cfgx（Photon Workshop 支撑预设，原机型 M7 Pro）": {
+  "en": "毛细支撑_20241107.cfgx (Photon Workshop support preset, originally for M7 Pro)",
+  "ja": "毛细支撑_20241107.cfgx（Photon Workshop サポートプリセット、元機種 M7 Pro）"
+ },
+ "毛细支撑支撑参数分析报告.docx": {
+  "en": "毛细支撑 support parameter analysis report.docx",
+  "ja": "毛细支撑 サポートパラメータ分析レポート.docx"
+ },
+ "水平面加强间距": {
+  "en": "Flat-surface reinforcement spacing",
+  "ja": "水平面の補強間隔"
+ },
+ "灯灭延迟": {
+  "en": "Light-off delay",
+  "ja": "消灯待ち"
+ },
+ "环境温度": {
+  "en": "Ambient temperature",
+  "ja": "環境温度"
+ },
+ "直径": {
+  "en": "Diameter",
+  "ja": "直径"
+ },
+ "离边距 / 离模型距离": {
+  "en": "Edge distance / distance from model",
+  "ja": "縁からの距離 / モデルからの距離"
+ },
+ "空心内部加支撑": {
+  "en": "Supports inside hollow interior",
+  "ja": "中空内部にサポート"
+ },
+ "穿透深度曲线": {
+  "en": "Penetration depth curve",
+  "ja": "貫通深さカーブ"
+ },
+ "自动支撑角度": {
+  "en": "Auto-support angle",
+  "ja": "自動サポート角度"
+ },
+ "自动避孔": {
+  "en": "Auto avoid holes",
+  "ja": "穴を自動回避"
+ },
+ "落模型接触直径 / 深度": {
+  "en": "Model-to-model contact diameter / depth",
+  "ja": "モデル上サポートの接触径 / 深さ"
+ },
+ "角度阈值": {
+  "en": "Angle threshold",
+  "ja": "角度しきい値"
+ },
+ "起始高度 / 间隔": {
+  "en": "Start height / interval",
+  "ja": "開始高さ / 間隔"
+ },
+ "边缘偏移": {
+  "en": "Edge offset",
+  "ja": "縁オフセット"
+ },
+ "过渡层数 / 类型": {
+  "en": "Transition layers / type",
+  "ja": "移行層数 / 種類"
+ },
+ "过短支撑剔除": {
+  "en": "Remove too-short supports",
+  "ja": "短すぎるサポートを除去"
+ },
+ "连接长度": {
+  "en": "Connection length",
+  "ja": "接続長"
+ },
+ "镜像": {
+  "en": "Mirror",
+  "ja": "ミラー"
+ },
+ "qq大哥支撑（ChiTuBox 填写值）": {
+  "en": "qq大哥 supports (values entered in ChiTuBox)",
+  "ja": "qq大哥 サポート（ChiTuBox 入力値）"
+ },
+ "中柱": {
+  "en": "Middle column",
+  "ja": "中柱"
+ },
+ "中部（主杆/分支）": {
+  "en": "Middle (trunk/branches)",
+  "ja": "中部（幹/分岐）"
+ },
+ "加强杆（横撑）": {
+  "en": "Braces (cross bars)",
+  "ja": "補強棒（横補強）"
+ },
+ "层与曝光": {
+  "en": "Layers & exposure",
+  "ja": "積層と露光"
+ },
+ "底座 Raft": {
+  "en": "Base raft",
+  "ja": "ベース ラフト"
+ },
+ "底筏 Raft": {
+  "en": "Raft",
+  "ja": "ラフト"
+ },
+ "底部": {
+  "en": "Bottom",
+  "ja": "下部"
+ },
+ "底部（平台端）": {
+  "en": "Bottom (platform end)",
+  "ja": "下部（プラットフォーム側）"
+ },
+ "抬升 / 回程（两段式）": {
+  "en": "Lift / retract (two-stage)",
+  "ja": "上昇 / 戻り（2 段式）"
+ },
+ "机器": {
+  "en": "Printer",
+  "ja": "プリンター"
+ },
+ "树脂": {
+  "en": "Resin",
+  "ja": "レジン"
+ },
+ "毛细支撑（Photon Workshop 预设）": {
+  "en": "毛细支撑 capillary supports (Photon Workshop preset)",
+  "ja": "毛细支撑 毛細サポート（Photon Workshop プリセット）"
+ },
+ "自动支撑": {
+  "en": "Auto supports",
+  "ja": "自動サポート"
+ },
+ "落在模型上的支撑": {
+  "en": "Supports landing on the model",
+  "ja": "モデル上に立つサポート"
+ },
+ "顶部接触": {
+  "en": "Top contact",
+  "ja": "上部接触"
+ },
+ "顶部（接触模型）": {
+  "en": "Top (touching the model)",
+  "ja": "上部（モデル接触側）"
+ },
+ "高级": {
+  "en": "Advanced",
+  "ja": "詳細"
+ },
+ "15 层线性，从底层曝光过渡到正常曝光": {
+  "en": "15 layers, linear, from bottom exposure down to normal exposure",
+  "ja": "15 層、ボトム露光から通常露光へ線形に移行"
+ },
+ "Anycubic 出厂“标准树脂”预设值（不是 ABS-Like），仅作对照": {
+  "en": "Anycubic factory \"standard resin\" preset (not ABS-Like), for comparison only",
+  "ja": "Anycubic 出荷時の「標準レジン」プリセット値（ABS-Like ではない）。比較用"
+ },
+ "ChiTuBox 回程填写顺序是先远段后近段：底层回程填 180 → 6": {
+  "en": "ChiTuBox asks for retract far stage first, then near stage: bottom retract is entered as 180 → 6",
+  "ja": "ChiTuBox の戻り入力順は遠い段→近い段：ボトム戻りは 180 → 6 と入力"
+ },
+ "Cones 测试：3.0 s 过曝（FAILURE 后三个长出）→ 2.6 s 合格（SUCCESS 全连、FAILURE 全断）。黑/半透明未测": {
+  "en": "Cones test: 3.0 s over-exposed (last three FAILURE pins grew) → 2.6 s passed (SUCCESS all joined, FAILURE all separated). Black/translucent not tested",
+  "ja": "Cones テスト：3.0 秒は露光過多（FAILURE の後ろ 3 本が伸びた）→ 2.6 秒で合格（SUCCESS 全接続、FAILURE 全分離）。黒/半透明は未テスト"
+ },
+ "pp1m 每层曝光从 30 s 线性降到 2.8 s（每层 −1.7 s）": {
+  "en": "In the pp1m, per-layer exposure falls linearly from 30 s to 2.8 s (−1.7 s per layer)",
+  "ja": "pp1m では各層の露光が 30 秒から 2.8 秒へ線形に減少（1 層ごと −1.7 秒）"
+ },
+ "pp1m 里 rotate_z=180，镜像字段未直接给出": {
+  "en": "pp1m has rotate_z=180; the mirror field is not given directly",
+  "ja": "pp1m では rotate_z=180。ミラー項目は直接記載なし"
+ },
+ "关闭；密闭腔体要打孔": {
+  "en": "Off; enclosed cavities need holes",
+  "ja": "オフ。密閉空洞には穴あけが必要"
+ },
+ "冬天/室温低于 25℃ 可加到 35 s": {
+  "en": "In winter / below 25 °C room temperature, raise to 35 s",
+  "ja": "冬・室温 25 ℃ 未満なら 35 秒まで上げてよい"
+ },
+ "冬天/室温低于 25℃ 指南建议加到 35 s": {
+  "en": "In winter / below 25 °C the guide suggests raising to 35 s",
+  "ja": "冬・室温 25 ℃ 未満ではガイドは 35 秒を推奨"
+ },
+ "切片中的预设名：User@ELEGOO_ABS-Like_3.0+@NFEP@Standard Resin_Normal": {
+  "en": "Preset name in the slice: User@ELEGOO_ABS-Like_3.0+@NFEP@Standard Resin_Normal",
+  "ja": "スライス内のプリセット名：User@ELEGOO_ABS-Like_3.0+@NFEP@Standard Resin_Normal"
+ },
+ "切片里 blur_level=2、gray_level=2": {
+  "en": "Slice has blur_level=2, gray_level=2",
+  "ja": "スライスでは blur_level=2、gray_level=2"
+ },
+ "切片里填 14 mm，0.1 / 0.1 mm/s": {
+  "en": "Entered in the slicer as 14 mm, 0.1 / 0.1 mm/s",
+  "ja": "スライサー入力値 14 mm、0.1 / 0.1 mm/s"
+ },
+ "切片里填 5 mm，抬 1.0 / 回 3.0 mm/s": {
+  "en": "Entered in the slicer as 5 mm, lift 1.0 / retract 3.0 mm/s",
+  "ja": "スライサー入力値 5 mm、上昇 1.0 / 戻り 3.0 mm/s"
+ },
+ "切片里填 8 mm，3.0 / 3.0 mm/s": {
+  "en": "Entered in the slicer as 8 mm, 3.0 / 3.0 mm/s",
+  "ja": "スライサー入力値 8 mm、3.0 / 3.0 mm/s"
+ },
+ "切片里填 8 mm，6.0 / 6.0 mm/s": {
+  "en": "Entered in the slicer as 8 mm, 6.0 / 6.0 mm/s",
+  "ja": "スライサー入力値 8 mm、6.0 / 6.0 mm/s"
+ },
+ "切片里收缩补偿开 Auto": {
+  "en": "Shrinkage compensation set to Auto in the slice",
+  "ja": "スライスでは収縮補正が Auto"
+ },
+ "切片预设复制自 Anycubic standard resin，并非 ABS-Like 3.0+ 专属曲线；只在智能/自动曝光时有用": {
+  "en": "The slice preset was copied from Anycubic standard resin, not a curve made for ABS-Like 3.0+; only matters with smart/auto exposure",
+  "ja": "スライスのプリセットは Anycubic 標準レジンのコピーで、ABS-Like 3.0+ 専用カーブではない。スマート/自動露光時のみ有効"
+ },
+ "切片预设里是从 Anycubic 标准树脂复制来的默认值": {
+  "en": "Default value in the slice preset, copied from Anycubic standard resin",
+  "ja": "スライスプリセット内の値は Anycubic 標準レジンからコピーした既定値"
+ },
+ "原来 1 层时满版易整块掉板，改 4 层": {
+  "en": "With 1 bottom layer, full plates tended to detach in one piece; changed to 4",
+  "ja": "ボトム 1 層では満載プレートが丸ごと剥がれやすかったので 4 層に変更"
+ },
+ "只影响用量估算": {
+  "en": "Only affects usage estimates",
+  "ja": "使用量の見積もりにのみ影響"
+ },
+ "大底面模型报告建议加厚到 0.6–0.8": {
+  "en": "For models with a large base the report suggests thickening to 0.6–0.8",
+  "ja": "底面の大きいモデルではレポートは 0.6–0.8 への厚増しを推奨"
+ },
+ "当前切片实际用值；ELEGOO 同类机型 ABS-Like 3.0+ 区间 2.8–3.2 s（Saturn 4 Ultra 16K 为 2.3–2.8）。必须打曝光测试卡确认": {
+  "en": "Value actually used in the current slice; ELEGOO lists 2.8–3.2 s for ABS-Like 3.0+ on similar machines (Saturn 4 Ultra 16K: 2.3–2.8). Must confirm with an exposure test",
+  "ja": "現在のスライスで実際に使っている値。ELEGOO の類似機種 ABS-Like 3.0+ は 2.8–3.2 秒（Saturn 4 Ultra 16K は 2.3–2.8）。必ず露光テストで確認"
+ },
+ "悬臂 >20 mm 报告建议降到 1.5–2.0": {
+  "en": "For overhangs >20 mm the report suggests reducing to 1.5–2.0",
+  "ja": "20 mm を超えるオーバーハングではレポートは 1.5–2.0 への縮小を推奨"
+ },
+ "手办分件多在 60–90 mm → 100.4%；开启后先打桩孔试配合，再决定是否保留": {
+  "en": "Split figure parts are mostly 60–90 mm → 100.4%; after enabling, test-fit pegs and holes before keeping it",
+  "ja": "フィギュアの分割パーツは多くが 60–90 mm → 100.4%。有効にしたらまずペグと穴のはめ合いを試してから採用を判断"
+ },
+ "报告解读为 1=球形；形状编码含义来自分析报告的解读，未核对软件": {
+  "en": "The report reads 1 = sphere; the shape code meaning comes from the report, not checked in the software",
+  "ja": "レポートの解釈では 1 = 球。形状コードの意味はレポートによるもので、ソフトでは未確認"
+ },
+ "指南值；ELEGOO 同类机型黑色 3–3.5 s。需曝光测试": {
+  "en": "Guide value; ELEGOO lists 3–3.5 s for black on similar machines. Needs an exposure test",
+  "ja": "ガイドの値。ELEGOO の類似機種では黒は 3–3.5 秒。露光テストが必要"
+ },
+ "指南建议值（ELEGOO 同类机型区间中值）": {
+  "en": "Guide's suggested value (middle of ELEGOO's range for similar machines)",
+  "ja": "ガイドの推奨値（ELEGOO 類似機種の範囲の中央値）"
+ },
+ "指南建议拉到最高档（Anycubic 出厂预设是 16）": {
+  "en": "The guide suggests the highest level (Anycubic factory preset is 16)",
+  "ja": "ガイドは最高段を推奨（Anycubic 出荷時プリセットは 16）"
+ },
+ "指南推测值": {
+  "en": "Guide's estimate",
+  "ja": "ガイドの推定値"
+ },
+ "灰度 0、图像模糊 0": {
+  "en": "Grey level 0, image blur 0",
+  "ja": "グレースケール 0、画像ぼかし 0"
+ },
+ "离膜段抬升不要超过 90 mm/min（指南）；回程填 360 → 180": {
+  "en": "Lift off the film no faster than 90 mm/min (guide); retract entered as 360 → 180",
+  "ja": "フィルムから離れる段の上昇は 90 mm/min 以下（ガイド）。戻りは 360 → 180 と入力"
+ },
+ "自动平稳控制过渡 15 层": {
+  "en": "Automatic smooth control, 15 transition layers",
+  "ja": "自動スムーズ制御で 15 層移行"
+ },
+ "默认值，未改": {
+  "en": "Default, unchanged",
+  "ja": "既定値、変更なし"
+ },
+ "ChiTuBox 自动存档为二进制项目格式，首尾 4 MB 内找不到可读参数，未解析": {
+  "en": "ChiTuBox autosaves are a binary project format; no readable parameters in the first and last 4 MB, not parsed",
+  "ja": "ChiTuBox の自動保存はバイナリのプロジェクト形式で、先頭と末尾 4 MB に読めるパラメータがなく未解析"
+ },
+ "指南引用的原文件已不存在，只能用指南转述值": {
+  "en": "The original files the guide cites no longer exist; only the guide's quoted values can be used",
+  "ja": "ガイドが引用した元ファイルはもう存在せず、ガイドの転記値しか使えない"
+ },
+ "厂商官方": {
+  "en": "Vendor official",
+  "ja": "メーカー公式"
+ },
+ "已用于切片": {
+  "en": "Used in a slice",
+  "ja": "スライスで使用済み"
+ },
+ "未验证": {
+  "en": "Unverified",
+  "ja": "未検証"
+ },
+ "原 .pwss 文件已找不到，数值来自指南转述；未见打印验证记录": {
+  "en": "Original .pwss file not found; values come from the guide; no print verification yet",
+  "ja": "元の .pwss は見つからず、値はガイドの転記。造形での検証記録なし"
+ },
+ "数值直接读自 .cfgx；用在 P1 Max 上未验证。风险：大悬空面可能脱落（报告建议局部加中型支撑或密度 60–70%）": {
+  "en": "Values read directly from the .cfgx; not verified on the P1 Max. Risk: large overhangs may detach (the report suggests local medium supports or 60–70% density)",
+  "ja": "値は .cfgx から直接読み取り。P1 Max では未検証。リスク：大きなオーバーハングが外れる可能性（レポートは局所的な中サポートか密度 60–70% を推奨）"
+ },
+ "2026-12-09 已打印验证：Cones of Calibration 曝光测试 2.6 s 合格（3.0 s 过曝）。灰色 ABS-Like 3.0+、NFEP 膜、抗锯齿 16。黑/半透明未测。": {
+  "en": "Print-verified on 2026-12-09: Cones of Calibration exposure test passed at 2.6 s (3.0 s over-exposed). Grey ABS-Like 3.0+, NFEP film, anti-aliasing 16. Black/translucent not tested.",
+  "ja": "2026-12-09 に造形で検証済み：Cones of Calibration 露光テストで 2.6 秒合格（3.0 秒は露光過多）。グレー ABS-Like 3.0+、NFEP フィルム、アンチエイリアス 16。黒/半透明は未テスト。"
+ },
+ "你在 2026-12-03 实际切片导出过这套（UMesh_zuomawei6_1）。尚无打印成功/失败记录。": {
+  "en": "You exported a real slice with this set on 2026-12-03 (UMesh_zuomawei6_1). No print success/failure records yet.",
+  "ja": "2026-12-03 にこの設定で実際にスライスを書き出し済み（UMesh_zuomawei6_1）。造形の成功/失敗記録はまだなし。"
+ },
+ "黑/半透明需要更长曝光：曝光/底层只有指南推算值；其余参数与「当前在用」档相同。": {
+  "en": "Black/translucent need longer exposure: exposure and bottom exposure are only guide estimates; everything else matches the \"in use\" profile.",
+  "ja": "黒/半透明は長めの露光が必要：露光とボトム露光はガイドの推定値のみ。その他は「使用中」プロファイルと同じ。"
+ },
+ "内部积液 / 空腔开裂": {
+  "en": "Resin pooling inside / hollow cracking",
+  "ja": "内部にレジン溜まり / 空洞の割れ"
+ },
+ "底筏翘边": {
+  "en": "Raft corners lifting",
+  "ja": "ラフトの反り"
+ },
+ "打印太慢": {
+  "en": "Printing too slow",
+  "ja": "造形が遅すぎる"
+ },
+ "掉板 / 粘在离型膜": {
+  "en": "Falls off the plate / sticks to the release film",
+  "ja": "プレートから剥がれる / フィルムに貼り付く"
+ },
+ "支撑脱落（大悬空面）": {
+  "en": "Supports detach (large overhangs)",
+  "ja": "サポートが外れる（大きなオーバーハング）"
+ },
+ "桩孔太紧": {
+  "en": "Peg holes too tight",
+  "ja": "ペグ穴がきつい"
+ },
+ "细柱断 / 层纹开裂 / 支撑断": {
+  "en": "Thin pillars break / layer cracks / supports break",
+  "ja": "細い柱が折れる / 積層割れ / サポートが折れる"
+ },
+ "细节发胖 / 孔变小": {
+  "en": "Details bloat / holes shrink",
+  "ja": "ディテールが太る / 穴が小さくなる"
+ },
+ "层": {
+  "en": "layers",
+  "ja": "層"
+ },
+ "级": {
+  "en": "level",
+  "ja": "段"
+ },
+ "14.0 mm，抬 6.0 / 回 6.0": {
+  "en": "14.0 mm, lift 6.0 / retract 6.0",
+  "ja": "14.0 mm、上昇 6.0 / 戻り 6.0"
+ },
+ "15 层 / 线性": {
+  "en": "15 layers / linear",
+  "ja": "15 層 / 線形"
+ },
+ "15 层 / 自动平稳": {
+  "en": "15 layers / auto smooth",
+  "ja": "15 層 / 自動スムーズ"
+ },
+ "4.0 mm，抬 6.0 / 回 6.0": {
+  "en": "4.0 mm, lift 6.0 / retract 6.0",
+  "ja": "4.0 mm、上昇 6.0 / 戻り 6.0"
+ },
+ "4.0 mm，抬 90.0 / 回 180.0": {
+  "en": "4.0 mm, lift 90.0 / retract 180.0",
+  "ja": "4.0 mm、上昇 90.0 / 戻り 180.0"
+ },
+ "5.0 mm，抬 60.0 / 回 180.0": {
+  "en": "5.0 mm, lift 60.0 / retract 180.0",
+  "ja": "5.0 mm、上昇 60.0 / 戻り 180.0"
+ },
+ "70–80（生成后看间距≈2.5 mm 再调）": {
+  "en": "70–80 (after generating, check spacing ≈ 2.5 mm, then adjust)",
+  "ja": "70–80（生成後に間隔 ≈ 2.5 mm を確認して調整）"
+ },
+ "8.0 mm，抬 180.0 / 回 180.0": {
+  "en": "8.0 mm, lift 180.0 / retract 180.0",
+  "ja": "8.0 mm、上昇 180.0 / 戻り 180.0"
+ },
+ "8.0 mm，抬 360.0 / 回 360.0": {
+  "en": "8.0 mm, lift 360.0 / retract 360.0",
+  "ja": "8.0 mm、上昇 360.0 / 戻り 360.0"
+ },
+ "< 0.5 mm 删除": {
+  "en": "< 0.5 mm removed",
+  "ja": "< 0.5 mm は削除"
+ },
+ "Auto（X/Y/Z 自动）": {
+  "en": "Auto (X/Y/Z automatic)",
+  "ja": "Auto（X/Y/Z 自動）"
+ },
+ "关": {
+  "en": "Off",
+  "ja": "オフ"
+ },
+ "圆柱（16 边）": {
+  "en": "Cylinder (16 sides)",
+  "ja": "円柱（16 角）"
+ },
+ "圆锥": {
+  "en": "Cone",
+  "ja": "円錐"
+ },
+ "圆锥台 / 圆盘": {
+  "en": "Truncated cone / disc",
+  "ja": "円錐台 / 円盤"
+ },
+ "圆锥（不用球形）": {
+  "en": "Cone (not sphere)",
+  "ja": "円錐（球形は使わない）"
+ },
+ "开，孔半径 2 mm": {
+  "en": "On, hole radius 2 mm",
+  "ja": "オン、穴半径 2 mm"
+ },
+ "是 / 0.4": {
+  "en": "Yes / 0.4",
+  "ja": "はい / 0.4"
+ },
+ "是 / 0.8 mm / 45°": {
+  "en": "Yes / 0.8 mm / 45°",
+  "ja": "はい / 0.8 mm / 45°"
+ },
+ "沿用 Anycubic 标准树脂曲线（9000 光强，25℃ 系数 197.78/1803.2）": {
+  "en": "Reuses the Anycubic standard resin curve (9000 light intensity, 25 °C coefficients 197.78/1803.2)",
+  "ja": "Anycubic 標準レジンのカーブを流用（光強度 9000、25 ℃ 係数 197.78/1803.2）"
+ },
+ "都不勾": {
+  "en": "All unchecked",
+  "ja": "すべてオフ"
+ },
+ "0.03 mm · 细节件": {
+  "en": "0.03 mm · fine detail",
+  "ja": "0.03 mm · 精細パーツ"
+ },
+ "0.05 mm · 灰/白/米/透色（当前在用）": {
+  "en": "0.05 mm · grey/white/beige/clear tint (in use)",
+  "ja": "0.05 mm · グレー/白/ベージュ/透明色（使用中）"
+ },
+ "0.05 mm · 黑/半透明": {
+  "en": "0.05 mm · black/translucent",
+  "ja": "0.05 mm · 黒/半透明"
+ }
+}

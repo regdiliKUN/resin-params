@@ -128,38 +128,46 @@ td.v small{font-weight:400;color:var(--muted)}
 .empty{text-align:center;padding:40px;color:var(--muted)}
 .tblwrap{max-height:calc(100vh - 230px);overflow:auto;border:1px solid var(--line);border-radius:10px}
 .tblwrap th{position:sticky;top:0;z-index:1}
+.langsw{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px}
+.langsw span{width:100%;margin-bottom:2px}
+.side-foot .langsw button{width:auto;margin:0;flex:1;padding:5px 4px;font-size:11.5px}
+.side-foot .langsw button.on{background:#5B21B6;border-color:#7C3AED;color:#fff}
+.fld>span{display:block}
 @media (max-width:1150px){.tiles{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <aside>
-  <div class="brand"><img src="/assets/icon_64.png" alt=""><div><b>树脂参数库</b><span>RESIN · SLICER</span></div></div>
+  <div class="brand"><img src="/assets/icon_64.png" alt=""><div><b data-i18n="app_name">树脂参数库</b><span>RESIN · SLICER</span></div></div>
   <nav id="nav">
-    <button data-t="q" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>查询推荐</button>
-    <button data-t="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>记录打印</button>
-    <button data-t="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>打印历史</button>
-    <button data-t="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16M8 4v4l-3 12M16 4v4l3 12M12 4v16"/></svg>支撑参数</button>
-    <button data-t="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>ELEGOO 官方表</button>
+    <button data-t="q" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="nav_q">查询推荐</span></button>
+    <button data-t="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="nav_log">记录打印</span></button>
+    <button data-t="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span data-i18n="nav_h">打印历史</span></button>
+    <button data-t="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16M8 4v4l-3 12M16 4v4l3 12M12 4v16"/></svg><span data-i18n="nav_s">支撑参数</span></button>
+    <button data-t="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span data-i18n="nav_e">ELEGOO 官方表</span></button>
   </nav>
-  <div class="side-foot">打印记录<span class="n" id="cnt">0</span><button id="opendata" class="hide" onclick="pyapi('open_data_dir')">打开数据文件夹</button></div>
+  <div class="side-foot"><span data-i18n="prints_cnt">打印记录</span><span class="n" id="cnt">0</span>
+    <button id="opendata" class="hide" onclick="pyapi('open_data_dir')" data-i18n="open_data">打开数据文件夹</button>
+    <div class="langsw" id="langsw"></div>
+  </div>
 </aside>
 
 <main>
 <!-- 查询 -->
 <section class="page" id="t-q">
-  <div class="ptitle"><h1>查询推荐</h1><span>按机器 + 树脂找参数，附带你的历史打印结果</span></div>
+  <div class="ptitle"><h1 data-i18n="q_title">查询推荐</h1><span data-i18n="q_sub">按机器 + 树脂找参数，附带你的历史打印结果</span></div>
   <div class="card">
     <div class="row">
-      <label class="fld">机器<input id="qm" value="P1 Max" list="dl-m" style="width:220px"></label>
-      <label class="fld">树脂<input id="qr" value="ABS" list="dl-r" style="width:220px"></label>
-      <label class="fld">层厚<select id="ql"><option value="">全部</option><option>0.05</option><option>0.03</option></select></label>
-      <label class="fld">颜色<input id="qc" placeholder="可空，如 黑" style="width:120px"></label>
-      <button class="btn pri" onclick="query()">查询</button>
+      <label class="fld"><span data-i18n="f_machine">机器</span><input id="qm" value="P1 Max" list="dl-m" style="width:220px"></label>
+      <label class="fld"><span data-i18n="f_resin">树脂</span><input id="qr" value="ABS" list="dl-r" style="width:220px"></label>
+      <label class="fld"><span data-i18n="f_layer">层厚</span><select id="ql"><option value="" data-i18n="all">全部</option><option>0.05</option><option>0.03</option></select></label>
+      <label class="fld"><span data-i18n="f_color">颜色</span><input id="qc" data-i18n-ph="ph_color" placeholder="可空，如 黑" style="width:150px"></label>
+      <button class="btn pri" onclick="query()" data-i18n="btn_query">查询</button>
     </div>
     <div class="legend">
-      <span><span class="tag t-已用于切片">已用于切片</span> 在你导出的切片文件里用过（不等于打印成功）</span>
-      <span><span class="tag t-厂商官方">厂商官方</span> 机器规格或厂商表</span>
-      <span><span class="tag t-未验证">未验证</span> 只来自指南推算/转述</span>
+      <span><span class="tag t-已用于切片" data-val="已用于切片">已用于切片</span> <span data-i18n="lg_sliced"></span></span>
+      <span><span class="tag t-厂商官方" data-val="厂商官方">厂商官方</span> <span data-i18n="lg_official"></span></span>
+      <span><span class="tag t-未验证" data-val="未验证">未验证</span> <span data-i18n="lg_unver"></span></span>
     </div>
   </div>
   <div id="qout"></div>
@@ -167,66 +175,66 @@ td.v small{font-weight:400;color:var(--muted)}
 
 <!-- 记录 -->
 <section class="page hide" id="t-log">
-  <div class="ptitle"><h1>记录打印</h1><span>选切片文件可自动读出参数</span></div>
+  <div class="ptitle"><h1 data-i18n="log_title">记录打印</h1><span data-i18n="log_sub"></span></div>
   <div class="card">
-    <h2>切片文件</h2>
+    <h2 data-i18n="slice_file">切片文件</h2>
     <div class="row">
-      <label class="fld" style="flex:1">.pp1m 路径<input id="lf" placeholder="G:\模型.pp1m"></label>
-      <button class="btn pywv hide" onclick="pickSlice()">选择文件…</button>
-      <button class="btn pri" onclick="parsePP()">读取参数</button>
+      <label class="fld" style="flex:1"><span data-i18n="pp1m_path">.pp1m 路径</span><input id="lf" data-i18n-ph="ph_pp1m"></label>
+      <button class="btn pywv hide" onclick="pickSlice()" data-i18n="btn_pick">选择文件…</button>
+      <button class="btn pri" onclick="parsePP()" data-i18n="btn_parse">读取参数</button>
     </div>
     <div id="lparsed"></div>
   </div>
   <div class="card">
-    <h2>打印信息</h2>
+    <h2 data-i18n="print_info">打印信息</h2>
     <div class="form">
-      <label class="fld">日期<input id="ld" type="date"></label>
-      <label class="fld span2">参数档<select id="lp"><option value="">自动匹配（按机器 / 树脂 / 层厚 / 颜色）</option></select></label>
-      <label class="fld">模型 / 件名<input id="lmod"></label>
-      <label class="fld">机器<input id="lm" value="Anycubic Photon P1 Max"></label>
-      <label class="fld">树脂<input id="lr" value="ELEGOO ABS-Like 3.0+"></label>
-      <label class="fld">颜色<input id="lc" placeholder="灰 / 白 / 黑…"></label>
-      <label class="fld">室温 ℃<input id="lt" type="number" step="0.5"></label>
-      <label class="fld">层厚 mm<input id="ll" type="number" step="0.01"></label>
-      <label class="fld">正常曝光 s<input id="le" type="number" step="0.1"></label>
-      <label class="fld">底层曝光 s<input id="lb" type="number" step="0.5"></label>
-      <div class="fld">结果<div class="seg" id="lres"><button data-v="成功" class="on">成功</button><button data-v="部分失败">部分失败</button><button data-v="失败">失败</button></div></div>
-      <div class="fld span4" id="reasonbox">失败原因（可多选）<div class="chips" id="lreasons"></div></div>
-      <label class="fld span2">备注<textarea id="lnote" placeholder="比如：左手支撑断了，第 300 层附近"></textarea></label>
-      <div class="fld span2">照片
-        <div class="row"><button class="btn pywv hide" onclick="pickPhotos()">添加照片…</button>
-          <input id="lphin" placeholder="或粘贴图片路径后回车" style="flex:1"></div>
+      <label class="fld"><span data-i18n="f_date">日期</span><input id="ld" type="date"></label>
+      <label class="fld span2"><span data-i18n="f_profile">参数档</span><select id="lp"></select></label>
+      <label class="fld"><span data-i18n="f_model">模型 / 件名</span><input id="lmod"></label>
+      <label class="fld"><span data-i18n="f_machine">机器</span><input id="lm" value="Anycubic Photon P1 Max"></label>
+      <label class="fld"><span data-i18n="f_resin">树脂</span><input id="lr" value="ELEGOO ABS-Like 3.0+"></label>
+      <label class="fld"><span data-i18n="f_color">颜色</span><input id="lc" data-i18n-ph="ph_lc"></label>
+      <label class="fld"><span data-i18n="f_temp">室温 ℃</span><input id="lt" type="number" step="0.5"></label>
+      <label class="fld"><span data-i18n="f_lh">层厚 mm</span><input id="ll" type="number" step="0.01"></label>
+      <label class="fld"><span data-i18n="f_exp">正常曝光 s</span><input id="le" type="number" step="0.1"></label>
+      <label class="fld"><span data-i18n="f_bot">底层曝光 s</span><input id="lb" type="number" step="0.5"></label>
+      <div class="fld"><span data-i18n="f_result">结果</span><div class="seg" id="lres"><button data-v="成功" class="on" data-val="成功">成功</button><button data-v="部分失败" data-val="部分失败">部分失败</button><button data-v="失败" data-val="失败">失败</button></div></div>
+      <div class="fld span4" id="reasonbox"><span data-i18n="reasons_label">失败原因（可多选）</span><div class="chips" id="lreasons"></div></div>
+      <label class="fld span2"><span data-i18n="f_note">备注</span><textarea id="lnote" data-i18n-ph="ph_note"></textarea></label>
+      <div class="fld span2"><span data-i18n="f_photos">照片</span>
+        <div class="row"><button class="btn pywv hide" onclick="pickPhotos()" data-i18n="btn_add_photo">添加照片…</button>
+          <input id="lphin" data-i18n-ph="ph_photo" style="flex:1"></div>
         <div class="thumbs" id="lthumbs"></div>
       </div>
     </div>
-    <div style="margin-top:18px;display:flex;gap:10px"><button class="btn pri" onclick="savePrint()">保存记录</button><button class="btn" onclick="resetForm()">清空</button></div>
+    <div style="margin-top:18px;display:flex;gap:10px"><button class="btn pri" onclick="savePrint()" data-i18n="btn_save">保存记录</button><button class="btn" onclick="resetForm()" data-i18n="btn_clear">清空</button></div>
   </div>
 </section>
 
 <!-- 历史 -->
 <section class="page hide" id="t-h">
-  <div class="ptitle"><h1>打印历史</h1><span id="hsum"></span></div>
+  <div class="ptitle"><h1 data-i18n="h_title">打印历史</h1><span id="hsum"></span></div>
   <div class="card" style="padding:12px 16px"><div class="row">
-    <label class="fld">结果<select id="hf" onchange="loadHistory()"><option value="">全部</option><option>成功</option><option>部分失败</option><option>失败</option></select></label>
-    <label class="fld">搜索<input id="hq" placeholder="模型 / 备注 / 原因" oninput="loadHistory()"></label>
+    <label class="fld"><span data-i18n="f_result">结果</span><select id="hf" onchange="loadHistory()"><option value="" data-i18n="all">全部</option><option value="成功" data-val="成功">成功</option><option value="部分失败" data-val="部分失败">部分失败</option><option value="失败" data-val="失败">失败</option></select></label>
+    <label class="fld"><span data-i18n="f_search">搜索</span><input id="hq" data-i18n-ph="ph_search" oninput="loadHistory()"></label>
   </div></div>
   <div class="card" style="padding:0;overflow:hidden" id="hout"></div>
 </section>
 
 <!-- 支撑 -->
 <section class="page hide" id="t-s">
-  <div class="ptitle"><h1>支撑参数</h1><span>两套预设：常规件 / 细节件</span></div>
+  <div class="ptitle"><h1 data-i18n="s_title">支撑参数</h1><span data-i18n="s_sub"></span></div>
   <div class="ptabs" id="stabs"></div>
   <div id="sout"></div>
 </section>
 
 <!-- ELEGOO -->
 <section class="page hide" id="t-e">
-  <div class="ptitle"><h1>ELEGOO 官方参数表</h1><span>2026-10-15 版，2998 行；没有 P1 Max，作同类机型参考</span></div>
+  <div class="ptitle"><h1 data-i18n="e_title">ELEGOO 官方参数表</h1><span data-i18n="e_sub"></span></div>
   <div class="card" style="padding:12px 16px"><div class="row">
-    <label class="fld">机型<input id="em" placeholder="如 Saturn 4" oninput="debounce(elegoo)"></label>
-    <label class="fld">树脂<input id="er" value="ABS-Like 3.0 +" oninput="debounce(elegoo)"></label>
-    <span class="small muted" style="padding-bottom:8px">速度 mm/min；“3+4” 表示两段抬升距离</span>
+    <label class="fld"><span data-i18n="e_machine">机型</span><input id="em" data-i18n-ph="ph_em" oninput="debounce(elegoo)"></label>
+    <label class="fld"><span data-i18n="f_resin">树脂</span><input id="er" value="ABS-Like 3.0 +" oninput="debounce(elegoo)"></label>
+    <span class="small muted" style="padding-bottom:8px" data-i18n="e_hint"></span>
   </div></div>
   <div id="eout"></div>
 </section>
@@ -234,98 +242,126 @@ td.v small{font-weight:400;color:var(--muted)}
 <div class="toast" id="toast"></div>
 <datalist id="dl-m"></datalist><datalist id="dl-r"></datalist>
 
+<script src="/assets/i18n.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tag = s => `<span class="tag t-${esc(s)}">${esc(s)}</span>`;
+const etr = s => esc(tr(s));
+const tag = s => `<span class="tag t-${esc(s)}">${etr(s)}</span>`;
 const api = async (u, body) => {
   const r = await fetch(u, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
   const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
 };
-const toast = (t, err) => { const el = $('toast'); el.textContent = t; el.className = 'toast show' + (err ? ' err' : ''); clearTimeout(el._t); el._t = setTimeout(() => el.className = 'toast', 3200); };
-let META = {}, SOURCES = {}, QRES = null, CUR = 0, SUPS = [], SCUR = 0, PHOTOS = [], RESULT = '成功', REASONSEL = new Set(), EXTRA = {};
+const toast = (txt, err) => { const el = $('toast'); el.textContent = txt; el.className = 'toast show' + (err ? ' err' : ''); clearTimeout(el._t); el._t = setTimeout(() => el.className = 'toast', 3200); };
+let META = {}, SOURCES = {}, QRES = null, CUR = 0, SUPS = [], SCUR = 0, PHOTOS = [], RESULT = '成功', REASONSEL = new Set(), EXTRA = {}, CUR_TAB = 'q', LAST_PARSED = null;
 let _db; const debounce = f => { clearTimeout(_db); _db = setTimeout(f, 250); };
 
 /* 桌面版接口（pywebview） */
 const HAS_PY = () => !!(window.pywebview && window.pywebview.api);
 const pyapi = (fn, ...a) => HAS_PY() ? window.pywebview.api[fn](...a) : Promise.resolve(null);
-window.addEventListener('pywebviewready', () => document.querySelectorAll('.pywv,#opendata').forEach(x => x.classList.remove('hide')));
+window.addEventListener('pywebviewready', () => { document.querySelectorAll('.pywv,#opendata').forEach(x => x.classList.remove('hide')); pyapi('set_title', t('app_name')); });
 const photoUrl = p => '/photo?p=' + encodeURIComponent(p);
-async function openPhoto(p) { if (HAS_PY()) { if (!await pyapi('open_path', p)) toast('找不到文件：' + p, true); } else window.open(photoUrl(p)); }
+async function openPhoto(p) { if (HAS_PY()) { if (!await pyapi('open_path', p)) toast(t('not_found') + p, true); } else window.open(photoUrl(p)); }
+
+/* 语言 */
+function renderLangSwitch() {
+  $('langsw').innerHTML = `<span>${esc(t('lang_label'))}</span>` + LANGS.map(([k, n]) => `<button class="${k===LANG?'on':''}" onclick="setLang('${k}')">${n}</button>`).join('');
+}
+function renderDynamicStatic() {
+  $('lp').innerHTML = `<option value="">${esc(t('auto_match'))}</option>` + (META.profiles||[]).map(p => `<option value="${esc(p.id)}">${esc(p.machine)} · ${esc(p.resin)} · ${etr(p.variant)}</option>`).join('');
+  $('lreasons').innerHTML = (META.reasons||[]).map(r => `<button class="chip ${REASONSEL.has(r)?'on':''}" data-v="${esc(r)}">${etr(r)}</button>`).join('');
+  document.querySelectorAll('#lreasons .chip').forEach(c => c.onclick = () => { c.classList.toggle('on'); c.classList.contains('on') ? REASONSEL.add(c.dataset.v) : REASONSEL.delete(c.dataset.v); });
+}
+function setLang(l) {
+  const keepProfile = $('lp').value;
+  LANG = l; localStorage.setItem('lang', l);
+  applyStatic(); renderLangSwitch(); renderDynamicStatic(); $('lp').value = keepProfile;
+  pyapi('set_title', t('app_name'));
+  if (QRES) renderQ();
+  if (LAST_PARSED) showParsed(LAST_PARSED);
+  if (CUR_TAB === 'h') loadHistory(); if (CUR_TAB === 's' && SUPS.length) supports(); if (CUR_TAB === 'e') elegoo();
+}
 
 /* 导航 */
-function go(t) {
-  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
-  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 't-' + t));
-  if (t === 'h') loadHistory(); if (t === 's') supports(); if (t === 'e') elegoo();
+function go(tb) {
+  CUR_TAB = tb;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.t === tb));
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 't-' + tb));
+  if (tb === 'h') loadHistory(); if (tb === 's') supports(); if (tb === 'e') elegoo();
 }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.t));
 
 /* 查询 */
-const srcLabel = s => (SOURCES[s] || {}).label || s;
+const srcLabel = s => tr((SOURCES[s] || {}).label || s);
 function itemsTable(items) {
-  return `<table><tr><th style="width:24%">参数</th><th style="width:20%">值</th><th style="width:11%">状态</th><th>说明 / 其他来源</th></tr>` +
-    items.map(i => `<tr><td>${esc(i.label)}</td><td class="v">${esc(i.value)} <small>${esc(i.unit)}</small></td><td>${tag(i.status)}</td>
-      <td>${i.note ? `<div class="note">${esc(i.note)}</div>` : ''}
-      ${(i.alternatives||[]).map(a => `<div class="alt">另一来源：<b>${esc(a.value)}</b> ${tag(a.status)} ${esc(a.note||'')}</div>`).join('')}
-      <div class="src">来源：${esc(srcLabel(i.source))}</div></td></tr>`).join('') + `</table>`;
+  return `<table><tr><th style="width:24%">${t('th_param')}</th><th style="width:20%">${t('th_value')}</th><th style="width:11%">${t('th_status')}</th><th>${t('th_note')}</th></tr>` +
+    items.map(i => `<tr><td>${etr(i.label)}</td><td class="v">${etr(i.value)} <small>${etr(i.unit)}</small></td><td>${tag(i.status)}</td>
+      <td>${i.note ? `<div class="note">${etr(i.note)}</div>` : ''}
+      ${(i.alternatives||[]).map(a => `<div class="alt">${esc(t('alt_src'))}<b>${etr(a.value)}</b> ${tag(a.status)} ${etr(a.note||'')}</div>`).join('')}
+      <div class="src">${esc(t('src'))}${esc(srcLabel(i.source))}</div></td></tr>`).join('') + `</table>`;
 }
 const findItem = (p, k) => { for (const s of p.sections) for (const i of s.items) if (i.key === k) return i; };
 const STATUS_C = {'已用于切片':'#17B26A','厂商官方':'#2E90FA','未验证':'#F79009'};
 function tile(label, i, fmt) {
   if (!i) return '';
-  const v = fmt ? fmt(i) : `${esc(i.value)}<small>${esc(i.unit)}</small>`;
+  const v = fmt ? fmt(i) : `${etr(i.value)}<small>${etr(i.unit)}</small>`;
   const a = (i.alternatives || [])[0];
-  return `<div class="tile" style="--c:${STATUS_C[i.status]||'#D0D5DD'}" title="${esc(i.label)}：${esc(i.status)}"><div class="k">${esc(label)}</div><div class="v">${v}</div>
-    <div class="a">${a ? `另：${esc(a.value)}（${esc(a.status)}）` : ''}</div></div>`;
+  return `<div class="tile" style="--c:${STATUS_C[i.status]||'#D0D5DD'}" title="${etr(i.label)}: ${etr(i.status)}"><div class="k">${esc(label)}</div><div class="v">${v}</div>
+    <div class="a">${a ? esc(t('alt_short', {v: tr(a.value), s: tr(a.status)})) : ''}</div></div>`;
 }
 function recRows(rs, withDel) {
-  if (!rs.length) return `<div class="empty">还没有记录</div>`;
-  return `<table><tr><th>日期</th><th>结果</th><th>模型</th><th>参数</th><th>原因 / 备注</th><th>照片</th>${withDel?'<th></th>':''}</tr>` + rs.map(r => `<tr>
+  if (!rs.length) return `<div class="empty">${t('no_rec')}</div>`;
+  return `<table><tr><th>${t('th_date')}</th><th>${t('th_result')}</th><th>${t('th_model')}</th><th>${t('th_params')}</th><th>${t('th_reason')}</th><th>${t('th_photo')}</th>${withDel?'<th></th>':''}</tr>` + rs.map(r => `<tr>
     <td style="white-space:nowrap">${esc(r.date)}</td><td>${tag(r.result)}</td><td>${esc(r.model||'—')}<div class="src">${esc(r.machine||'')} · ${esc(r.resin||'')}</div></td>
-    <td class="small" style="white-space:nowrap">${esc(r.layer_height??'—')} mm<br>曝光 ${esc(r.exposure??'—')} s · 底 ${esc(r.bottom_exposure??'—')} s${r.color?'<br>'+esc(r.color):''}${r.room_temp?' · '+esc(r.room_temp)+'℃':''}</td>
-    <td>${(r.reasons||[]).map(x => `<span class="tag t-失败" style="margin:0 4px 4px 0">${esc(x)}</span>`).join('')}<div class="note">${esc(r.note||'')}</div>${r.slice_file?`<div class="src">${esc(r.slice_file)}</div>`:''}</td>
+    <td class="small" style="white-space:nowrap">${esc(r.layer_height??'—')} mm<br>${t('exp_short')} ${esc(r.exposure??'—')} s · ${t('bot_short')} ${esc(r.bottom_exposure??'—')} s${r.color?'<br>'+etr(r.color):''}${r.room_temp?' · '+esc(r.room_temp)+'℃':''}</td>
+    <td>${(r.reasons||[]).map(x => `<span class="tag t-失败" style="margin:0 4px 4px 0">${etr(x)}</span>`).join('')}<div class="note">${esc(r.note||'')}</div>${r.slice_file?`<div class="src">${esc(r.slice_file)}</div>`:''}</td>
     <td class="hthumbs">${(r.photos||[]).map(p => `<img src="${photoUrl(p)}" title="${esc(p)}" onclick='openPhoto(${JSON.stringify(p)})' onerror="this.style.opacity=.3">`).join('')}</td>
-    ${withDel?`<td><button class="btn ghost sm" onclick="delPrint(${r.id})">删除</button></td>`:''}</tr>`).join('') + `</table>`;
+    ${withDel?`<td><button class="btn ghost sm" onclick="delPrint(${r.id})">${t('del')}</button></td>`:''}</tr>`).join('') + `</table>`;
+}
+function hintText(h) {
+  if (h.t === 'last_ok') return t('hint_last_ok', h);
+  if (h.t === 'exp_diff') return t('hint_exp_diff', h);
+  if (h.t === 'fail') return t('hint_fail', {reason: tr(h.reason), n: h.n}) + (h.fix ? t('hint_fix', {fix: tr(h.fix)}) : '');
+  return t('hint_none');
 }
 
 async function query() {
-  const p = new URLSearchParams({machine:$('qm').value, resin:$('qr').value, layer:$('ql').value, color:$('qc').value});
+  const p = new URLSearchParams({machine:$('qm').value, resin:$('qr').value, layer:$('ql').value, color:untr($('qc').value)});
   QRES = await api('/api/recommend?' + p); SOURCES = QRES.sources; CUR = 0; renderQ();
 }
 function renderQ() {
   const d = QRES; let h = '';
-  if (!d.results.length) { h += `<div class="card empty">没有匹配的本地参数档。下面是 ELEGOO 官方表里的同树脂参考。</div>`; }
+  if (!d.results.length) { h += `<div class="card empty">${t('no_match')}</div>`; }
   else {
-    h += `<div class="ptabs">` + d.results.map((r, i) => `<button class="ptab ${i===CUR?'on':''}" onclick="CUR=${i};renderQ()"><b>${esc(r.profile.variant)}</b>
-      <span>${r.history.total ? `打印 ${r.history.total} 次 · 成功 ${r.history.success}` : '尚无打印记录'}</span></button>`).join('') + `</div>`;
+    h += `<div class="ptabs">` + d.results.map((r, i) => `<button class="ptab ${i===CUR?'on':''}" onclick="CUR=${i};renderQ()"><b>${etr(r.profile.variant)}</b>
+      <span>${r.history.total ? esc(t('tab_hist', {n: r.history.total, ok: r.history.success})) : t('tab_none')}</span></button>`).join('') + `</div>`;
     const r = d.results[CUR], p = r.profile, hs = r.history;
-    h += `<div class="card"><div class="hero"><div><h2>${esc(p.machine)} + ${esc(p.resin)}</h2><div class="muted">${esc(p.variant)} · ${esc(p.slicer)}</div>
-      <div class="note" style="margin-top:6px">${esc(p.summary)}</div></div>
-      <div class="verify"><div class="small muted">打印验证</div><div class="big" style="color:${hs.success?'var(--ok)':'var(--amber)'}">${hs.success} / ${hs.total}</div><div class="small muted">成功 / 总次数</div></div></div>
+    h += `<div class="card"><div class="hero"><div><h2>${esc(p.machine)} + ${esc(p.resin)}</h2><div class="muted">${etr(p.variant)} · ${esc(p.slicer)}</div>
+      <div class="note" style="margin-top:6px">${etr(p.summary)}</div></div>
+      <div class="verify"><div class="small muted">${t('verify')}</div><div class="big" style="color:${hs.success?'var(--ok)':'var(--amber)'}">${hs.success} / ${hs.total}</div><div class="small muted">${t('verify_sub')}</div></div></div>
       <div class="tiles">
-        ${tile('层厚', findItem(p,'zthick'))}
-        ${tile('正常曝光', findItem(p,'exposure'))}
-        ${tile('底层曝光', findItem(p,'bott_time'))}
-        ${tile('过渡层', findItem(p,'transition'), i => esc(String(i.value).split('/')[0]))}
-        ${tile('普通层抬升（近膜）', findItem(p,'norm_seg_near'), i => { const m = String(i.value).match(/抬 ([\d.]+)/); return (m?m[1]:'')+'<small>mm/min</small>'; })}
-        ${tile('抗锯齿', findItem(p,'anti'))}
+        ${tile(t('tile_lh'), findItem(p,'zthick'))}
+        ${tile(t('tile_exp'), findItem(p,'exposure'))}
+        ${tile(t('tile_bot'), findItem(p,'bott_time'))}
+        ${tile(t('tile_tr'), findItem(p,'transition'), i => esc(tr(i.value).split('/')[0]))}
+        ${tile(t('tile_lift'), findItem(p,'norm_seg_near'), i => { const m = String(i.value).match(/抬 ([\d.]+)/); return (m?m[1]:'')+'<small>mm/min</small>'; })}
+        ${tile(t('tile_anti'), findItem(p,'anti'))}
       </div>
-      <div class="callout ${hs.success?'ok':''}"><b>历史参考</b><ul>${r.hints.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      <div class="callout ${hs.success?'ok':''}"><b>${t('hist_ref')}</b><ul>${r.hints.map(x => `<li>${esc(hintText(x))}</li>`).join('')}</ul></div></div>
       <div class="grid2"><div>
-        ${p.sections.map((s, i) => `<details class="sec" ${i>=2?'open':''}><summary>${esc(s.name)}<span class="cnt">${s.items.length} 项</span></summary>${itemsTable(s.items)}</details>`).join('')}
-        ${hs.records.length ? `<details class="sec" open><summary>这套参数的打印记录<span class="cnt">${hs.records.length} 条</span></summary>${recRows(hs.records)}</details>` : ''}
+        ${p.sections.map((s, i) => `<details class="sec" ${i>=2?'open':''}><summary>${etr(s.name)}<span class="cnt">${esc(t('n_items', {n: s.items.length}))}</span></summary>${itemsTable(s.items)}</details>`).join('')}
+        ${hs.records.length ? `<details class="sec" open><summary>${t('rec_of_profile')}<span class="cnt">${esc(t('n_recs', {n: hs.records.length}))}</span></summary>${recRows(hs.records)}</details>` : ''}
       </div>
       <div class="side">
-        <div class="card"><h3>首次上机校准</h3><ol>${p.calibration.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-        <div class="card"><h3>默认支撑</h3><div class="small">${p.default_support==='qq_dage'?'qq大哥支撑（常规件）；面部等细节件可用毛细支撑':esc(p.default_support)}</div>
-          <button class="btn sm" style="margin-top:8px" onclick="go('s')">查看支撑参数 →</button></div>
-        <div class="card"><h3>常见问题对照</h3><div class="ts">${d.troubleshooting.map(t => `<div><b>${esc(t.symptom)}</b>${esc(t.fix)}</div>`).join('')}</div></div>
-        <div class="card"><h3>读不了的资料</h3><ul class="small">${(META.unreadable||[]).map(u => `<li><code>${esc(u.path)}</code><br><span class="muted">${esc(u.reason)}</span></li>`).join('')}</ul></div>
+        <div class="card"><h3>${t('calib')}</h3><ol>${p.calibration.map(x => `<li>${etr(x)}</li>`).join('')}</ol></div>
+        <div class="card"><h3>${t('def_sup')}</h3><div class="small">${p.default_support==='qq_dage'?esc(t('def_sup_qq')):etr(p.default_support)}</div>
+          <button class="btn sm" style="margin-top:8px" onclick="go('s')">${esc(t('view_sup'))}</button></div>
+        <div class="card"><h3>${t('ts')}</h3><div class="ts">${d.troubleshooting.map(x => `<div><b>${etr(x.symptom)}</b>${etr(x.fix)}</div>`).join('')}</div></div>
+        <div class="card"><h3>${t('unreadable')}</h3><ul class="small">${(META.unreadable||[]).map(u => `<li><code>${esc(u.path)}</code><br><span class="muted">${etr(u.reason)}</span></li>`).join('')}</ul></div>
       </div></div>`;
   }
   if (d.elegoo_reference.length) {
-    h += `<details class="sec"><summary>ELEGOO 官方表：同树脂其他机型<span class="cnt">${d.elegoo_reference.length} 组，仅参考</span></summary><table><tr><th>机型</th><th>颜色</th><th>底层 s</th><th>曝光 s</th><th>层厚</th><th>抬升 mm</th><th>抬升速度</th><th>回程速度</th><th>停顿 s</th></tr>` +
+    h += `<details class="sec"><summary>${t('eg_same')}<span class="cnt">${esc(t('eg_groups', {n: d.elegoo_reference.length}))}</span></summary><table><tr><th>${t('eth_machine')}</th><th>${t('eth_color')}</th><th>${t('eth_bot')}</th><th>${t('eth_exp')}</th><th>${t('eth_lh')}</th><th>${t('eth_lift')}</th><th>${t('eth_ls')}</th><th>${t('eth_rs')}</th><th>${t('eth_rest')}</th></tr>` +
       d.elegoo_reference.map(e => `<tr><td>${esc(e.machine)}</td><td class="small">${esc(e.colors.join(' / '))}</td><td>${esc(e.bottom_exposure_s)}</td><td class="v">${esc(e.exposure_s)}</td><td>${esc(e.layer_mm)}</td><td>${esc(e.lift_mm)}</td><td>${esc(e.lift_speed_mm_min)}</td><td>${esc(e.retract_speed_mm_min)}</td><td>${esc(e.rest_after_retract_s)}</td></tr>`).join('') + `</table></details>`;
   }
   $('qout').innerHTML = h;
@@ -335,16 +371,16 @@ function renderQ() {
 async function supports() {
   if (!Object.keys(SOURCES).length) SOURCES = (await api('/api/recommend')).sources;
   if (!SUPS.length) SUPS = await api('/api/supports');
-  $('stabs').innerHTML = SUPS.map((s, i) => `<button class="ptab ${i===SCUR?'on':''}" onclick="SCUR=${i};supports()"><b>${esc(s.name)}</b><span>${esc(s.applies_to).slice(0,30)}…</span></button>`).join('');
+  $('stabs').innerHTML = SUPS.map((s, i) => { const a = tr(s.applies_to); return `<button class="ptab ${i===SCUR?'on':''}" onclick="SCUR=${i};supports()"><b>${etr(s.name)}</b><span>${esc(a.slice(0, LANG==='en'?60:30))}…</span></button>`; }).join('');
   const s = SUPS[SCUR];
-  $('sout').innerHTML = `<div class="card"><h2>${esc(s.name)}</h2><div class="muted">${esc(s.applies_to)}</div></div>
-    <div class="callout">${esc(s.status_note)}</div>
-    ${s.sections.map(x => `<details class="sec" open><summary>${esc(x.name)}<span class="cnt">${x.items.length} 项</span></summary>${itemsTable(x.items)}</details>`).join('')}`;
+  $('sout').innerHTML = `<div class="card"><h2>${etr(s.name)}</h2><div class="muted">${etr(s.applies_to)}</div></div>
+    <div class="callout">${etr(s.status_note)}</div>
+    ${s.sections.map(x => `<details class="sec" open><summary>${etr(x.name)}<span class="cnt">${esc(t('n_items', {n: x.items.length}))}</span></summary>${itemsTable(x.items)}</details>`).join('')}`;
 }
 
 /* 记录 */
-async function pickSlice() { const r = await pyapi('pick_files', 'slice', false); if (r && r.length) { $('lf').value = r[0]; parsePP(); } }
-async function pickPhotos() { const r = await pyapi('pick_files', 'photo', true); (r||[]).forEach(addPhoto); }
+async function pickSlice() { const r = await pyapi('pick_files', 'slice', false, LANG); if (r && r.length) { $('lf').value = r[0]; parsePP(); } }
+async function pickPhotos() { const r = await pyapi('pick_files', 'photo', true, LANG); (r||[]).forEach(addPhoto); }
 function addPhoto(p) { p = p.trim().replace(/^"|"$/g, ''); if (p && !PHOTOS.includes(p)) { PHOTOS.push(p); renderThumbs(); } }
 function renderThumbs() {
   $('lthumbs').innerHTML = PHOTOS.map((p, i) => `<div class="thumb" title="${esc(p)}"><img src="${photoUrl(p)}" onclick='openPhoto(${JSON.stringify(p)})' onerror="this.style.opacity=.2"><button onclick="PHOTOS.splice(${i},1);renderThumbs()">×</button></div>`).join('');
@@ -352,33 +388,36 @@ function renderThumbs() {
 $('lphin').addEventListener('keydown', e => { if (e.key === 'Enter') { addPhoto(e.target.value); e.target.value = ''; } });
 document.querySelectorAll('#lres button').forEach(b => b.onclick = () => { RESULT = b.dataset.v; document.querySelectorAll('#lres button').forEach(x => x.classList.toggle('on', x === b)); $('reasonbox').style.opacity = RESULT === '成功' ? .45 : 1; });
 
+function showParsed(s) {
+  $('lparsed').innerHTML = `<div class="parsed">
+    <div><span class="muted">${t('p_machine')}</span><b>${esc(s.machine)}</b></div><div><span class="muted">${t('p_lc')}</span><b>${esc(t('p_layers', {lh: s.layer_height, n: s.layer_count}))}</b></div>
+    <div><span class="muted">${t('p_exp')}</span><b>${s.exposure} s / ${s.bottom_exposure} s</b></div><div><span class="muted">${t('p_anti')}</span><b>${s.anti_alias} / ${s.transition_layers}</b></div>
+    <div><span class="muted">${t('p_time')}</span><b>${esc(t('p_hm', {h: Math.floor(s.print_time_min/60), m: s.print_time_min%60}))}</b></div><div><span class="muted">${t('p_vol')}</span><b>${s.volume_ml} ml</b></div>
+    <div class="span2" style="grid-column:span 2"><span class="muted">${t('p_preset')}</span><b style="font-size:13px">${esc(s.resin_preset)}</b></div></div>`;
+}
 async function parsePP() {
-  const path = $('lf').value.trim().replace(/^"|"$/g, ''); if (!path) return toast('先填切片文件路径', true);
+  const path = $('lf').value.trim().replace(/^"|"$/g, ''); if (!path) return toast(t('need_path'), true);
   try {
-    const s = await api('/api/parse_pp1m', {path}); EXTRA = s;
+    const s = await api('/api/parse_pp1m', {path}); EXTRA = s; LAST_PARSED = s;
     $('lm').value = s.machine; $('ll').value = s.layer_height; $('le').value = s.exposure; $('lb').value = s.bottom_exposure;
     if (/ABS/i.test(s.resin_preset)) $('lr').value = 'ELEGOO ABS-Like 3.0+';
     if (!$('lmod').value) $('lmod').value = path.split(/[\\/]/).pop().split('.stl')[0].replace(/\.pp1m$/i, '');
-    $('lparsed').innerHTML = `<div class="parsed">
-      <div><span class="muted">机器</span><b>${esc(s.machine)}</b></div><div><span class="muted">层厚 / 层数</span><b>${s.layer_height} mm · ${s.layer_count} 层</b></div>
-      <div><span class="muted">曝光 / 底层</span><b>${s.exposure} s / ${s.bottom_exposure} s</b></div><div><span class="muted">抗锯齿 / 过渡层</span><b>${s.anti_alias} / ${s.transition_layers}</b></div>
-      <div><span class="muted">预计时间</span><b>${Math.floor(s.print_time_min/60)} 小时 ${s.print_time_min%60} 分</b></div><div><span class="muted">体积</span><b>${s.volume_ml} ml</b></div>
-      <div class="span2" style="grid-column:span 2"><span class="muted">树脂预设</span><b style="font-size:13px">${esc(s.resin_preset)}</b></div></div>`;
-    toast('已读取切片参数');
-  } catch (e) { toast('读取失败：' + e.message, true); }
+    showParsed(s);
+    toast(t('parsed_ok'));
+  } catch (e) { toast(t('parse_fail') + e.message, true); }
 }
 const num = v => v === '' ? '' : Number(v);
 async function savePrint() {
-  const rec = {...EXTRA, date:$('ld').value, profile_id:$('lp').value, machine:$('lm').value, resin:$('lr').value, color:$('lc').value,
+  const rec = {...EXTRA, date:$('ld').value, profile_id:$('lp').value, machine:$('lm').value, resin:$('lr').value, color:untr($('lc').value),
     layer_height:num($('ll').value), exposure:num($('le').value), bottom_exposure:num($('lb').value), model:$('lmod').value,
     room_temp:num($('lt').value), result:RESULT, reasons:RESULT === '成功' ? [] : [...REASONSEL], photos:[...PHOTOS], note:$('lnote').value,
     slice_file:$('lf').value.trim().replace(/^"|"$/g, '')};
-  if (RESULT !== '成功' && !rec.reasons.length && !rec.note) return toast('失败记录请至少选一个原因或写备注', true);
-  try { const r = await api('/api/prints', rec); toast(`已保存记录 #${r.id}`); resetForm(); refreshCount(); }
-  catch (e) { toast('保存失败：' + e.message, true); }
+  if (RESULT !== '成功' && !rec.reasons.length && !rec.note) return toast(t('need_reason'), true);
+  try { const r = await api('/api/prints', rec); toast(t('saved', {id: r.id})); resetForm(); refreshCount(); }
+  catch (e) { toast(t('save_fail') + e.message, true); }
 }
 function resetForm() {
-  ['lf','lmod','lnote','lc','lt','lphin'].forEach(i => $(i).value = ''); $('lparsed').innerHTML = ''; EXTRA = {}; PHOTOS = []; renderThumbs();
+  ['lf','lmod','lnote','lc','lt','lphin'].forEach(i => $(i).value = ''); $('lparsed').innerHTML = ''; EXTRA = {}; LAST_PARSED = null; PHOTOS = []; renderThumbs();
   REASONSEL.clear(); document.querySelectorAll('#lreasons .chip').forEach(c => c.classList.remove('on'));
   $('ld').value = new Date().toLocaleDateString('sv');
 }
@@ -386,34 +425,34 @@ function resetForm() {
 /* 历史 */
 async function loadHistory() {
   const all = (await api('/api/prints')).sort((a, b) => (b.date||'').localeCompare(a.date||'') || b.id - a.id);
-  const f = $('hf').value, q = $('hq').value.trim();
-  const rs = all.filter(r => (!f || r.result === f) && (!q || JSON.stringify([r.model, r.note, r.reasons]).includes(q)));
+  const f = $('hf').value, q = $('hq').value.trim().toLowerCase();
+  const rs = all.filter(r => (!f || r.result === f) && (!q || JSON.stringify([r.model, r.note, r.reasons, (r.reasons||[]).map(tr)]).toLowerCase().includes(q)));
   const ok = all.filter(r => r.result === '成功').length;
-  $('hsum').textContent = all.length ? `共 ${all.length} 次，成功 ${ok} 次（${Math.round(ok / all.length * 100)}%）` : '';
-  $('hout').innerHTML = all.length ? recRows(rs, true) : `<div class="empty">还没有打印记录<br><button class="btn pri" style="margin-top:12px" onclick="go('log')">记录第一次打印</button></div>`;
+  $('hsum').textContent = all.length ? t('h_sum', {n: all.length, ok, pct: Math.round(ok / all.length * 100)}) : '';
+  $('hout').innerHTML = all.length ? recRows(rs, true) : `<div class="empty">${t('h_empty')}<br><button class="btn pri" style="margin-top:12px" onclick="go('log')">${t('h_first')}</button></div>`;
 }
-async function delPrint(id) { if (!confirm(`删除记录 #${id}？此操作不能撤销。`)) return; await api('/api/prints/delete', {id}); loadHistory(); refreshCount(); }
+async function delPrint(id) { if (!confirm(t('del_confirm', {id}))) return; await api('/api/prints/delete', {id}); loadHistory(); refreshCount(); }
 async function refreshCount() { $('cnt').textContent = (await api('/api/prints')).length; }
 
 /* ELEGOO */
 async function elegoo() {
   const rs = await api('/api/elegoo?' + new URLSearchParams({machine:$('em').value, resin:$('er').value}));
-  $('eout').innerHTML = `<div class="small muted" style="margin-bottom:8px">${rs.length} 行${rs.length===500?'（只显示前 500 行，请缩小筛选）':''}</div><div class="tblwrap"><table><tr><th>机型</th><th>树脂</th><th>颜色</th><th>底层 s</th><th>曝光 s</th><th>层厚</th><th>抬升 mm</th><th>抬升速度</th><th>回程速度</th><th>停顿 s</th></tr>` +
+  $('eout').innerHTML = `<div class="small muted" style="margin-bottom:8px">${esc(t('e_rows', {n: rs.length}))}${rs.length===500?esc(t('e_limit')):''}</div><div class="tblwrap"><table><tr><th>${t('eth_machine')}</th><th>${t('eth_resin')}</th><th>${t('eth_color')}</th><th>${t('eth_bot')}</th><th>${t('eth_exp')}</th><th>${t('eth_lh')}</th><th>${t('eth_lift')}</th><th>${t('eth_ls')}</th><th>${t('eth_rs')}</th><th>${t('eth_rest')}</th></tr>` +
     rs.map(e => `<tr><td>${esc(e.machine)}${e.note?`<div class="src">${esc(e.note)}</div>`:''}</td><td>${esc(e.resin)}</td><td>${esc(e.color)}</td><td>${esc(e.bottom_exposure_s)}</td><td class="v">${esc(e.exposure_s)}</td><td>${esc(e.layer_mm)}</td><td>${esc(e.lift_mm)}</td><td>${esc(e.lift_speed_mm_min)}</td><td>${esc(e.retract_speed_mm_min)}</td><td>${esc(e.rest_after_retract_s)}</td></tr>`).join('') + '</table></div>';
 }
 
 /* 初始化 */
 (async () => {
+  try { DATA_I18N = await (await fetch('/assets/i18n_data.json')).json(); } catch (e) { DATA_I18N = {}; }
+  applyStatic(); renderLangSwitch();
   META = await api('/api/meta');
   $('cnt').textContent = META.prints;
   $('dl-m').innerHTML = META.machines.map(m => `<option value="${esc(m)}">`).join('');
   $('dl-r').innerHTML = META.resins.map(m => `<option value="${esc(m)}">`).join('');
-  $('lp').innerHTML += META.profiles.map(p => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join('');
-  $('lreasons').innerHTML = META.reasons.map(r => `<button class="chip" data-v="${esc(r)}">${esc(r)}</button>`).join('');
-  document.querySelectorAll('#lreasons .chip').forEach(c => c.onclick = () => { c.classList.toggle('on'); c.classList.contains('on') ? REASONSEL.add(c.dataset.v) : REASONSEL.delete(c.dataset.v); });
+  renderDynamicStatic();
   $('reasonbox').style.opacity = .45;
   $('ld').value = new Date().toLocaleDateString('sv');
-  if (HAS_PY()) document.querySelectorAll('.pywv,#opendata').forEach(x => x.classList.remove('hide'));
+  if (HAS_PY()) { document.querySelectorAll('.pywv,#opendata').forEach(x => x.classList.remove('hide')); pyapi('set_title', t('app_name')); }
   query();
 })();
 </script>

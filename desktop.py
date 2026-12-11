@@ -41,11 +41,13 @@ class Api:
     def __init__(self):
         self._window = None
 
-    def pick_files(self, kind, multiple=False):
+    def pick_files(self, kind, multiple=False, lang="zh"):
+        names = {"zh": ("切片文件", "图片", "所有文件"), "en": ("Slice files", "Images", "All files"),
+                 "ja": ("スライスファイル", "画像", "すべてのファイル")}.get(lang) or ("切片文件", "图片", "所有文件")
         types = {
-            "slice": ("切片文件 (*.pp1m;*.pwsz;*.pwmb;*.pm4u;*.pwma)", "所有文件 (*.*)"),
-            "photo": ("图片 (*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif)", "所有文件 (*.*)"),
-        }.get(kind, ("所有文件 (*.*)",))
+            "slice": (f"{names[0]} (*.pp1m;*.pwsz;*.pwmb;*.pm4u;*.pwma)", f"{names[2]} (*.*)"),
+            "photo": (f"{names[1]} (*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif)", f"{names[2]} (*.*)"),
+        }.get(kind, (f"{names[2]} (*.*)",))
         r = self._window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=bool(multiple), file_types=types)
         return list(r or [])
 
@@ -54,6 +56,11 @@ class Api:
             os.startfile(path)
             return True
         return False
+
+    def set_title(self, title):
+        if title:
+            self._window.set_title(str(title))
+        return True
 
     def open_data_dir(self):
         os.startfile(app.DATA)

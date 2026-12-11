@@ -4,9 +4,7 @@
 
 A notebook for resin (MSLA) 3D printing parameters. It gathers resin and slicer settings scattered across slice files, setup guides and vendor tables into structured data, lets you look up recommended settings by **printer + resin**, logs the result of every print, and shows past successful values and failure reasons right next to the recommendation.
 
-> The user interface is in Simplified Chinese only.
-
-![screenshot](docs/screenshot.png)
+![screenshot](docs/screenshot-en.png)
 
 ## Features
 
@@ -16,6 +14,7 @@ A notebook for resin (MSLA) 3D printing parameters. It gathers resin and slicer 
 - **History feeds the recommendation**: shows the last successful values and warns when they differ from the profile; failure reasons are counted and paired with troubleshooting tips (e.g. plate adhesion failure → bottom exposure +5 s)
 - **Support settings**: full parameter sets for two support presets (incl. a Photon Workshop `.cfgx` preset)
 - **ELEGOO official table**: all 2,998 rows of ELEGOO's official resin settings table, filterable by printer and resin, as a reference for similar machines
+- **Three languages**: Simplified Chinese / English / Japanese. Switch at the bottom of the sidebar; follows your system language by default and remembers your choice. Parameter notes, calibration steps and troubleshooting tips are translated too. Print records are always stored the same way, so switching languages never affects existing data
 
 The bundled profiles are for **Anycubic Photon P1 Max + ELEGOO ABS-Like 3.0+** (0.05 mm light colours / 0.05 mm black & translucent / 0.03 mm fine detail). The 0.03 mm profile was checked with a Cones of Calibration exposure test; verify the others with an exposure test before relying on them.
 
@@ -24,7 +23,7 @@ The bundled profiles are for **Anycubic Photon P1 Max + ELEGOO ABS-Like 3.0+** (
 Get `ResinParams-v*-win64.zip` from [Releases](https://github.com/regdiliKUN/resin-params/releases), unzip it and run `树脂参数库.exe`.
 
 - No Python needed. The window uses the Edge WebView2 runtime that ships with Windows 10/11
-- On first run a `data\` folder is created next to the exe; print logs and profiles live there. The "打开数据文件夹" (open data folder) button at the bottom of the sidebar opens it. **Copy that folder to back up**
+- On first run a `data\` folder is created next to the exe; print logs and profiles live there. The "Open data folder" button at the bottom of the sidebar opens it. **Copy that folder to back up**
 - When upgrading, copy the old `data\` folder next to the new exe to keep your records
 
 ## Run from source
@@ -63,7 +62,7 @@ Rebuilding wipes `dist\树脂参数库\`, including its `data\` folder (your pri
 
 ## Troubleshooting
 
-- **Window freezes ("Not Responding") after a few scrolls**: a v1.0.0 bug fixed in v1.0.1 (the window object was stored on the pywebview `js_api` object, and walking the native form from a background thread deadlocked with the UI thread). Please update
+- **Window freezes ("Not Responding") after a few scrolls**: a v1.0.0 bug fixed since v1.0.1 (the window object was stored on the pywebview `js_api` object, and walking the native form from a background thread deadlocked with the UI thread). Please update
 - **Diagnosing hangs**: set the environment variable `RESIN_DIAG=<file path>` before starting the exe; every 3 seconds the stacks of all threads are written to that file
 
 ## Data sources
