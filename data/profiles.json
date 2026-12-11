@@ -1,0 +1,1044 @@
+{
+ "sources": {
+  "pp1m": {
+   "label": "实际切片文件 UMesh_zuomawei6_1 (.pp1m, CHITUBOX 1.2.3, 2026-12-03)",
+   "path": "UMesh_zuomawei6_1.stl_Anycubic Photon P1 Max_ABS-Like_2026_12_03_23_10_00.pp1m"
+  },
+  "guide": {
+   "label": "ChiTuBox P1Max ABSLike3.0+ 填写指南",
+   "path": "ChiTuBox_P1Max_ABSLike3.0+_填写指南.md"
+  },
+  "guide_pwsr": {
+   "label": "指南转述的 abslike3.0+.pwsr（原文件已找不到）",
+   "path": "ChiTuBox_P1Max_ABSLike3.0+_填写指南.md"
+  },
+  "guide_pwss": {
+   "label": "指南转述的 qq大哥支撑 .pwss（原文件已找不到）",
+   "path": "ChiTuBox_P1Max_ABSLike3.0+_填写指南.md"
+  },
+  "elegoo": {
+   "label": "ELEGOO 官方树脂参数表 2026-10-15（无 P1 Max，仅同类机型参考）",
+   "path": "ELEGOO resin settings on Mars Series & Saturn Series & Jupiter Series(official) -20261015.xlsx"
+  },
+  "cfgx": {
+   "label": "毛细支撑_20241107.cfgx（Photon Workshop 支撑预设，原机型 M7 Pro）",
+   "path": "毛细支撑_20241107.cfgx"
+  },
+  "report": {
+   "label": "毛细支撑支撑参数分析报告.docx",
+   "path": "毛细支撑支撑参数分析报告.docx"
+  },
+  "cones_test": {
+   "label": "2026-12-09 Cones of Calibration 曝光测试（第二次 2.6 s 合格）+ 你的切片设置截图",
+   "path": "theconesofcalibration"
+  }
+ },
+ "profiles": [
+  {
+   "id": "p1max_elegoo_abs3plus_005_light",
+   "machine": "Anycubic Photon P1 Max",
+   "resin": "ELEGOO ABS-Like 3.0+",
+   "variant": "0.05 mm · 灰/白/米/透色（当前在用）",
+   "layer_height": 0.05,
+   "colors": [
+    "灰",
+    "白",
+    "米",
+    "透明",
+    "黄",
+    "蓝"
+   ],
+   "slicer": "CHITUBOX 1.2.3",
+   "summary": "你在 2026-12-03 实际切片导出过这套（UMesh_zuomawei6_1）。尚无打印成功/失败记录。",
+   "sections": [
+    {
+     "name": "机器",
+     "items": [
+      {
+       "key": "machine",
+       "label": "机器型号",
+       "value": "Anycubic Photon P1 Max",
+       "unit": "",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "res",
+       "label": "分辨率 X×Y",
+       "value": "11520 × 8640",
+       "unit": "px",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "size",
+       "label": "成型尺寸 X×Y×Z",
+       "value": "285.5 × 214.0 × 300.0",
+       "unit": "mm",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "xy_pixel",
+       "label": "XY 像素",
+       "value": 24.78,
+       "unit": "µm",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "mirror",
+       "label": "镜像",
+       "value": "LCD_mirror",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide",
+       "note": "pp1m 里 rotate_z=180，镜像字段未直接给出"
+      },
+      {
+       "key": "max_aa",
+       "label": "机器支持最高抗锯齿",
+       "value": 16,
+       "unit": "",
+       "status": "厂商官方",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "树脂",
+     "items": [
+      {
+       "key": "resin_type",
+       "label": "树脂类型",
+       "value": "ABS-Like",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "resin_name",
+       "label": "树脂名称",
+       "value": "ELEGOO ABS-Like 3.0+",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "切片中的预设名：User@ELEGOO_ABS-Like_3.0+@NFEP@Standard Resin_Normal"
+      },
+      {
+       "key": "density",
+       "label": "树脂密度",
+       "value": 1.13,
+       "unit": "g/ml",
+       "status": "未验证",
+       "source": "guide",
+       "note": "只影响用量估算",
+       "alternatives": [
+        {
+         "value": 1.2,
+         "status": "已用于切片",
+         "source": "pp1m",
+         "note": "切片预设里是从 Anycubic 标准树脂复制来的默认值"
+        }
+       ]
+      },
+      {
+       "key": "price",
+       "label": "树脂价格",
+       "value": 21.99,
+       "unit": "$/kg",
+       "status": "未验证",
+       "source": "guide",
+       "alternatives": [
+        {
+         "value": 220.0,
+         "status": "已用于切片",
+         "source": "pp1m",
+         "note": "默认值，未改"
+        }
+       ]
+      },
+      {
+       "key": "light_curve",
+       "label": "穿透深度曲线",
+       "value": "沿用 Anycubic 标准树脂曲线（9000 光强，25℃ 系数 197.78/1803.2）",
+       "unit": "",
+       "status": "未验证",
+       "source": "pp1m",
+       "note": "切片预设复制自 Anycubic standard resin，并非 ABS-Like 3.0+ 专属曲线；只在智能/自动曝光时有用"
+      }
+     ]
+    },
+    {
+     "name": "层与曝光",
+     "items": [
+      {
+       "key": "zthick",
+       "label": "层厚",
+       "value": 0.05,
+       "unit": "mm",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "bott_layers",
+       "label": "底层数",
+       "value": 1,
+       "unit": "层",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "exposure",
+       "label": "正常曝光（灰/白/米/透色）",
+       "value": 2.8,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "当前切片实际用值；ELEGOO 同类机型 ABS-Like 3.0+ 区间 2.8–3.2 s（Saturn 4 Ultra 16K 为 2.3–2.8）。必须打曝光测试卡确认",
+       "alternatives": [
+        {
+         "value": 3.0,
+         "status": "未验证",
+         "source": "guide",
+         "note": "指南建议值（ELEGOO 同类机型区间中值）"
+        }
+       ]
+      },
+      {
+       "key": "bott_time",
+       "label": "底层曝光",
+       "value": 30.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "冬天/室温低于 25℃ 指南建议加到 35 s",
+       "alternatives": [
+        {
+         "value": 25.0,
+         "status": "厂商官方",
+         "source": "pp1m",
+         "note": "Anycubic 出厂“标准树脂”预设值（不是 ABS-Like），仅作对照"
+        }
+       ]
+      },
+      {
+       "key": "transition",
+       "label": "过渡层数 / 类型",
+       "value": "15 层 / 线性",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "pp1m 每层曝光从 30 s 线性降到 2.8 s（每层 −1.7 s）"
+      },
+      {
+       "key": "off_time",
+       "label": "灯灭延迟",
+       "value": 2.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "bott_off_time",
+       "label": "底层灯灭延迟",
+       "value": 150.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "wait",
+       "label": "抬升前/后等待（普通层、底层）",
+       "value": "0 / 0 / 0 / 0",
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "抬升 / 回程（两段式）",
+     "items": [
+      {
+       "key": "bott_seg_near",
+       "label": "底层·近膜段（第1段）",
+       "value": "4.0 mm，抬 6.0 / 回 6.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "ChiTuBox 回程填写顺序是先远段后近段：底层回程填 180 → 6"
+      },
+      {
+       "key": "bott_seg_far",
+       "label": "底层·远段（第2段）",
+       "value": "8.0 mm，抬 180.0 / 回 180.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "norm_seg_near",
+       "label": "普通层·近膜段（第1段）",
+       "value": "4.0 mm，抬 90.0 / 回 180.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "离膜段抬升不要超过 90 mm/min（指南）；回程填 360 → 180"
+      },
+      {
+       "key": "norm_seg_far",
+       "label": "普通层·远段（第2段）",
+       "value": "8.0 mm，抬 360.0 / 回 360.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "max_acc",
+       "label": "最大加速度 / 智能模式",
+       "value": "2.0 / intelli_mode=1",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "高级",
+     "items": [
+      {
+       "key": "anti",
+       "label": "抗锯齿",
+       "value": 4,
+       "unit": "级",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "切片里 blur_level=2、gray_level=2",
+       "alternatives": [
+        {
+         "value": 16,
+         "status": "未验证",
+         "source": "guide",
+         "note": "指南建议拉到最高档（Anycubic 出厂预设是 16）"
+        }
+       ]
+      },
+      {
+       "key": "pwm",
+       "label": "光强 PWM / 底层 PWM / 图片灰度",
+       "value": "255 / 255 / 255",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide"
+      },
+      {
+       "key": "shrink",
+       "label": "收缩补偿（按模型尺寸分档）",
+       "value": "0.0–60 mm → 100.5%, 60–90 mm → 100.4%, 90–130 mm → 100.3%, 130–200 mm → 100.2%",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "手办分件多在 60–90 mm → 100.4%；开启后先打桩孔试配合，再决定是否保留"
+      },
+      {
+       "key": "tol",
+       "label": "公差补偿 / 底部公差补偿 / 蒙版",
+       "value": "都不勾",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide"
+      },
+      {
+       "key": "env",
+       "label": "环境温度",
+       "value": "25–30",
+       "unit": "℃",
+       "status": "厂商官方",
+       "source": "elegoo"
+      }
+     ]
+    }
+   ],
+   "default_support": "qq_dage",
+   "color_default": true,
+   "calibration": [
+    "曝光测试卡（RERF / Ameralabs Town / Cones）：2.6 s 起每档 +0.2 s 到 3.4 s，取细节清晰不发胖的一档",
+    "收缩补偿 100.4% 下打一对方桩方孔，按实测再调 ±0.1%",
+    "室温 25–30 ℃；冬天底层曝光加到 35 s"
+   ]
+  },
+  {
+   "id": "p1max_elegoo_abs3plus_005_dark",
+   "machine": "Anycubic Photon P1 Max",
+   "resin": "ELEGOO ABS-Like 3.0+",
+   "variant": "0.05 mm · 黑/半透明",
+   "layer_height": 0.05,
+   "colors": [
+    "黑",
+    "半透明",
+    "烟黑"
+   ],
+   "slicer": "CHITUBOX 1.2.3",
+   "summary": "黑/半透明需要更长曝光：曝光/底层只有指南推算值；其余参数与「当前在用」档相同。",
+   "sections": [
+    {
+     "name": "机器",
+     "items": [
+      {
+       "key": "machine",
+       "label": "机器型号",
+       "value": "Anycubic Photon P1 Max",
+       "unit": "",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "res",
+       "label": "分辨率 X×Y",
+       "value": "11520 × 8640",
+       "unit": "px",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "size",
+       "label": "成型尺寸 X×Y×Z",
+       "value": "285.5 × 214.0 × 300.0",
+       "unit": "mm",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "xy_pixel",
+       "label": "XY 像素",
+       "value": 24.78,
+       "unit": "µm",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "mirror",
+       "label": "镜像",
+       "value": "LCD_mirror",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide",
+       "note": "pp1m 里 rotate_z=180，镜像字段未直接给出"
+      },
+      {
+       "key": "max_aa",
+       "label": "机器支持最高抗锯齿",
+       "value": 16,
+       "unit": "",
+       "status": "厂商官方",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "树脂",
+     "items": [
+      {
+       "key": "resin_type",
+       "label": "树脂类型",
+       "value": "ABS-Like",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "resin_name",
+       "label": "树脂名称",
+       "value": "ELEGOO ABS-Like 3.0+",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "切片中的预设名：User@ELEGOO_ABS-Like_3.0+@NFEP@Standard Resin_Normal"
+      },
+      {
+       "key": "density",
+       "label": "树脂密度",
+       "value": 1.13,
+       "unit": "g/ml",
+       "status": "未验证",
+       "source": "guide",
+       "note": "只影响用量估算",
+       "alternatives": [
+        {
+         "value": 1.2,
+         "status": "已用于切片",
+         "source": "pp1m",
+         "note": "切片预设里是从 Anycubic 标准树脂复制来的默认值"
+        }
+       ]
+      },
+      {
+       "key": "price",
+       "label": "树脂价格",
+       "value": 21.99,
+       "unit": "$/kg",
+       "status": "未验证",
+       "source": "guide",
+       "alternatives": [
+        {
+         "value": 220.0,
+         "status": "已用于切片",
+         "source": "pp1m",
+         "note": "默认值，未改"
+        }
+       ]
+      },
+      {
+       "key": "light_curve",
+       "label": "穿透深度曲线",
+       "value": "沿用 Anycubic 标准树脂曲线（9000 光强，25℃ 系数 197.78/1803.2）",
+       "unit": "",
+       "status": "未验证",
+       "source": "pp1m",
+       "note": "切片预设复制自 Anycubic standard resin，并非 ABS-Like 3.0+ 专属曲线；只在智能/自动曝光时有用"
+      }
+     ]
+    },
+    {
+     "name": "层与曝光",
+     "items": [
+      {
+       "key": "zthick",
+       "label": "层厚",
+       "value": 0.05,
+       "unit": "mm",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "bott_layers",
+       "label": "底层数",
+       "value": 1,
+       "unit": "层",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "exposure",
+       "label": "正常曝光（黑/半透明）",
+       "value": 3.3,
+       "unit": "s",
+       "status": "未验证",
+       "source": "guide",
+       "note": "指南值；ELEGOO 同类机型黑色 3–3.5 s。需曝光测试"
+      },
+      {
+       "key": "bott_time",
+       "label": "底层曝光",
+       "value": 32,
+       "unit": "s",
+       "status": "未验证",
+       "source": "guide",
+       "note": "冬天/室温低于 25℃ 指南建议加到 35 s"
+      },
+      {
+       "key": "transition",
+       "label": "过渡层数 / 类型",
+       "value": "15 层 / 线性",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "15 层线性，从底层曝光过渡到正常曝光"
+      },
+      {
+       "key": "off_time",
+       "label": "灯灭延迟",
+       "value": 2.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "bott_off_time",
+       "label": "底层灯灭延迟",
+       "value": 150.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "wait",
+       "label": "抬升前/后等待（普通层、底层）",
+       "value": "0 / 0 / 0 / 0",
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "抬升 / 回程（两段式）",
+     "items": [
+      {
+       "key": "bott_seg_near",
+       "label": "底层·近膜段（第1段）",
+       "value": "4.0 mm，抬 6.0 / 回 6.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "ChiTuBox 回程填写顺序是先远段后近段：底层回程填 180 → 6"
+      },
+      {
+       "key": "bott_seg_far",
+       "label": "底层·远段（第2段）",
+       "value": "8.0 mm，抬 180.0 / 回 180.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "norm_seg_near",
+       "label": "普通层·近膜段（第1段）",
+       "value": "4.0 mm，抬 90.0 / 回 180.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "离膜段抬升不要超过 90 mm/min（指南）；回程填 360 → 180"
+      },
+      {
+       "key": "norm_seg_far",
+       "label": "普通层·远段（第2段）",
+       "value": "8.0 mm，抬 360.0 / 回 360.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "max_acc",
+       "label": "最大加速度 / 智能模式",
+       "value": "2.0 / intelli_mode=1",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "高级",
+     "items": [
+      {
+       "key": "anti",
+       "label": "抗锯齿",
+       "value": 4,
+       "unit": "级",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "切片里 blur_level=2、gray_level=2",
+       "alternatives": [
+        {
+         "value": 16,
+         "status": "未验证",
+         "source": "guide",
+         "note": "指南建议拉到最高档（Anycubic 出厂预设是 16）"
+        }
+       ]
+      },
+      {
+       "key": "pwm",
+       "label": "光强 PWM / 底层 PWM / 图片灰度",
+       "value": "255 / 255 / 255",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide"
+      },
+      {
+       "key": "shrink",
+       "label": "收缩补偿（按模型尺寸分档）",
+       "value": "0.0–60 mm → 100.5%, 60–90 mm → 100.4%, 90–130 mm → 100.3%, 130–200 mm → 100.2%",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "手办分件多在 60–90 mm → 100.4%；开启后先打桩孔试配合，再决定是否保留"
+      },
+      {
+       "key": "tol",
+       "label": "公差补偿 / 底部公差补偿 / 蒙版",
+       "value": "都不勾",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide"
+      },
+      {
+       "key": "env",
+       "label": "环境温度",
+       "value": "25–30",
+       "unit": "℃",
+       "status": "厂商官方",
+       "source": "elegoo"
+      }
+     ]
+    }
+   ],
+   "default_support": "qq_dage",
+   "color_default": false,
+   "calibration": [
+    "曝光测试卡（RERF / Ameralabs Town / Cones）：2.6 s 起每档 +0.2 s 到 3.4 s，取细节清晰不发胖的一档",
+    "收缩补偿 100.4% 下打一对方桩方孔，按实测再调 ±0.1%",
+    "室温 25–30 ℃；冬天底层曝光加到 35 s"
+   ]
+  },
+  {
+   "id": "p1max_elegoo_abs3plus_003",
+   "machine": "Anycubic Photon P1 Max",
+   "resin": "ELEGOO ABS-Like 3.0+",
+   "variant": "0.03 mm · 细节件",
+   "layer_height": 0.03,
+   "colors": [
+    "灰",
+    "白",
+    "米",
+    "透明",
+    "黄",
+    "蓝"
+   ],
+   "slicer": "CHITUBOX 1.2.3",
+   "summary": "2026-12-09 已打印验证：Cones of Calibration 曝光测试 2.6 s 合格（3.0 s 过曝）。灰色 ABS-Like 3.0+、NFEP 膜、抗锯齿 16。黑/半透明未测。",
+   "sections": [
+    {
+     "name": "机器",
+     "items": [
+      {
+       "key": "machine",
+       "label": "机器型号",
+       "value": "Anycubic Photon P1 Max",
+       "unit": "",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "res",
+       "label": "分辨率 X×Y",
+       "value": "11520 × 8640",
+       "unit": "px",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "size",
+       "label": "成型尺寸 X×Y×Z",
+       "value": "285.5 × 214.0 × 300.0",
+       "unit": "mm",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "xy_pixel",
+       "label": "XY 像素",
+       "value": 24.78,
+       "unit": "µm",
+       "status": "厂商官方",
+       "source": "pp1m"
+      },
+      {
+       "key": "mirror",
+       "label": "镜像",
+       "value": "LCD_mirror",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide",
+       "note": "pp1m 里 rotate_z=180，镜像字段未直接给出"
+      },
+      {
+       "key": "max_aa",
+       "label": "机器支持最高抗锯齿",
+       "value": 16,
+       "unit": "",
+       "status": "厂商官方",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "树脂",
+     "items": [
+      {
+       "key": "resin_type",
+       "label": "树脂类型",
+       "value": "ABS-Like",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m"
+      },
+      {
+       "key": "resin_name",
+       "label": "树脂名称",
+       "value": "ELEGOO ABS-Like 3.0+",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m",
+       "note": "切片中的预设名：User@ELEGOO_ABS-Like_3.0+@NFEP@Standard Resin_Normal"
+      },
+      {
+       "key": "density",
+       "label": "树脂密度",
+       "value": 1.13,
+       "unit": "g/ml",
+       "status": "未验证",
+       "source": "guide",
+       "note": "只影响用量估算",
+       "alternatives": [
+        {
+         "value": 1.2,
+         "status": "已用于切片",
+         "source": "pp1m",
+         "note": "切片预设里是从 Anycubic 标准树脂复制来的默认值"
+        }
+       ]
+      },
+      {
+       "key": "price",
+       "label": "树脂价格",
+       "value": 21.99,
+       "unit": "$/kg",
+       "status": "未验证",
+       "source": "guide",
+       "alternatives": [
+        {
+         "value": 220.0,
+         "status": "已用于切片",
+         "source": "pp1m",
+         "note": "默认值，未改"
+        }
+       ]
+      },
+      {
+       "key": "light_curve",
+       "label": "穿透深度曲线",
+       "value": "沿用 Anycubic 标准树脂曲线（9000 光强，25℃ 系数 197.78/1803.2）",
+       "unit": "",
+       "status": "未验证",
+       "source": "pp1m",
+       "note": "切片预设复制自 Anycubic standard resin，并非 ABS-Like 3.0+ 专属曲线；只在智能/自动曝光时有用"
+      }
+     ]
+    },
+    {
+     "name": "层与曝光",
+     "items": [
+      {
+       "key": "zthick",
+       "label": "层厚",
+       "value": 0.03,
+       "unit": "mm",
+       "status": "已用于切片",
+       "source": "cones_test"
+      },
+      {
+       "key": "bott_layers",
+       "label": "底层数",
+       "value": 4,
+       "unit": "层",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "原来 1 层时满版易整块掉板，改 4 层"
+      },
+      {
+       "key": "exposure",
+       "label": "正常曝光（灰；浅色同参考）",
+       "value": 2.6,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "Cones 测试：3.0 s 过曝（FAILURE 后三个长出）→ 2.6 s 合格（SUCCESS 全连、FAILURE 全断）。黑/半透明未测"
+      },
+      {
+       "key": "bott_time",
+       "label": "底层曝光",
+       "value": 30.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "冬天/室温低于 25℃ 可加到 35 s"
+      },
+      {
+       "key": "transition",
+       "label": "过渡层数 / 类型",
+       "value": "15 层 / 自动平稳",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "自动平稳控制过渡 15 层"
+      },
+      {
+       "key": "off_time",
+       "label": "灯灭延迟",
+       "value": 2.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "cones_test"
+      },
+      {
+       "key": "bott_off_time",
+       "label": "底层灯灭延迟",
+       "value": 150.0,
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "cones_test"
+      },
+      {
+       "key": "wait",
+       "label": "抬升前/后等待（普通层、底层）",
+       "value": "0 / 0 / 0 / 0",
+       "unit": "s",
+       "status": "已用于切片",
+       "source": "cones_test"
+      }
+     ]
+    },
+    {
+     "name": "抬升 / 回程（两段式）",
+     "items": [
+      {
+       "key": "bott_seg_near",
+       "label": "底层·近膜段（第1段）",
+       "value": "14.0 mm，抬 6.0 / 回 6.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "切片里填 14 mm，0.1 / 0.1 mm/s"
+      },
+      {
+       "key": "bott_seg_far",
+       "label": "底层·远段（第2段）",
+       "value": "8.0 mm，抬 180.0 / 回 180.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "切片里填 8 mm，3.0 / 3.0 mm/s"
+      },
+      {
+       "key": "norm_seg_near",
+       "label": "普通层·近膜段（第1段）",
+       "value": "5.0 mm，抬 60.0 / 回 180.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "切片里填 5 mm，抬 1.0 / 回 3.0 mm/s"
+      },
+      {
+       "key": "norm_seg_far",
+       "label": "普通层·远段（第2段）",
+       "value": "8.0 mm，抬 360.0 / 回 360.0",
+       "unit": "mm/min",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "切片里填 8 mm，6.0 / 6.0 mm/s"
+      },
+      {
+       "key": "max_acc",
+       "label": "最大加速度 / 智能模式",
+       "value": "2.0 / intelli_mode=1",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "pp1m"
+      }
+     ]
+    },
+    {
+     "name": "高级",
+     "items": [
+      {
+       "key": "anti",
+       "label": "抗锯齿",
+       "value": "16",
+       "unit": "级",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "灰度 0、图像模糊 0"
+      },
+      {
+       "key": "pwm",
+       "label": "光强 PWM / 底层 PWM / 图片灰度",
+       "value": "255 / 255 / 255",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide"
+      },
+      {
+       "key": "shrink",
+       "label": "收缩补偿（按模型尺寸分档）",
+       "value": "Auto（X/Y/Z 自动）",
+       "unit": "",
+       "status": "已用于切片",
+       "source": "cones_test",
+       "note": "切片里收缩补偿开 Auto"
+      },
+      {
+       "key": "tol",
+       "label": "公差补偿 / 底部公差补偿 / 蒙版",
+       "value": "都不勾",
+       "unit": "",
+       "status": "未验证",
+       "source": "guide"
+      },
+      {
+       "key": "env",
+       "label": "环境温度",
+       "value": "25–30",
+       "unit": "℃",
+       "status": "厂商官方",
+       "source": "elegoo"
+      }
+     ]
+    }
+   ],
+   "default_support": "qq_dage",
+   "color_default": true,
+   "calibration": [
+    "已用 Cones of Calibration 定曝光：灰色 0.03 mm = 2.6 s（3.0 s 过曝）",
+    "换颜色（尤其黑/半透明）要重打 Cones；建议转 180° 复测一次排除屏幕一侧偏亮",
+    "室温 25–30 ℃；冬天底层曝光加到 35 s"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "symptom": "掉板 / 粘在离型膜",
+   "fix": "底层曝光 +5 s；检查室温；底层第 1 段抬升保持 6 mm/min"
+  },
+  {
+   "symptom": "细节发胖 / 孔变小",
+   "fix": "正常曝光 −0.2 s"
+  },
+  {
+   "symptom": "细柱断 / 层纹开裂 / 支撑断",
+   "fix": "正常曝光 +0.2 s；普通层第 1 段抬升降到 60–75 mm/min"
+  },
+  {
+   "symptom": "桩孔太紧",
+   "fix": "收缩补偿降 0.1%，或模型加大公差"
+  },
+  {
+   "symptom": "支撑脱落（大悬空面）",
+   "fix": "局部加中型支撑或密度提到 60–70%；接触点间距降到 1.5–2.0 mm"
+  },
+  {
+   "symptom": "底筏翘边",
+   "fix": "底筏加厚到 0.6–0.8 mm"
+  },
+  {
+   "symptom": "内部积液 / 空腔开裂",
+   "fix": "抽壳件打排液孔；注意大件抽壳后内部悬空易塌"
+  },
+  {
+   "symptom": "打印太慢",
+   "fix": "可提高第 2 段速度，但近膜第 1 段不要超过 90 mm/min"
+  }
+ ],
+ "unreadable": [
+  {
+   "path": "*.ctp_2",
+   "reason": "ChiTuBox 自动存档为二进制项目格式，首尾 4 MB 内找不到可读参数，未解析"
+  },
+  {
+   "path": "abslike3.0+.pwsr / qq大哥支撑 .pwss",
+   "reason": "指南引用的原文件已不存在，只能用指南转述值"
+  }
+ ]
+}

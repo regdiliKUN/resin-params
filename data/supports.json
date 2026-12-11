@@ -1,0 +1,519 @@
+[
+ {
+  "id": "qq_dage",
+  "name": "qq大哥支撑（ChiTuBox 填写值）",
+  "applies_to": "P1 Max 指南默认支撑；从 .pwss 换算，ChiTuBox 字段名各版本略有差别",
+  "status_note": "原 .pwss 文件已找不到，数值来自指南转述；未见打印验证记录",
+  "sections": [
+   {
+    "name": "顶部（接触模型）",
+    "items": [
+     {
+      "key": "top_shape",
+      "label": "接触形状",
+      "value": "圆锥（不用球形）",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss",
+      "note": "topBallContact=false"
+     },
+     {
+      "key": "top_d",
+      "label": "接触直径",
+      "value": 0.3,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss",
+      "note": "topContactWidth 0.31"
+     },
+     {
+      "key": "top_depth",
+      "label": "接触深度",
+      "value": 0.3,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "top_len",
+      "label": "连接长度",
+      "value": 2.4,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "top_up",
+      "label": "上端直径",
+      "value": "0.25–0.3",
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss",
+      "note": "topTopWidth 0.25"
+     },
+     {
+      "key": "top_down",
+      "label": "下端直径",
+      "value": 0.8,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     }
+    ]
+   },
+   {
+    "name": "中部（主杆/分支）",
+    "items": [
+     {
+      "key": "mid_shape",
+      "label": "形状",
+      "value": "圆柱（16 边）",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "mid_d",
+      "label": "直径",
+      "value": 0.8,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "mid_angle",
+      "label": "最大分支角度",
+      "value": 45,
+      "unit": "°",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "mid_branch",
+      "label": "树状最大分支数",
+      "value": 8,
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     }
+    ]
+   },
+   {
+    "name": "底部（平台端）",
+    "items": [
+     {
+      "key": "bot_shape",
+      "label": "接触形状",
+      "value": "圆锥台 / 圆盘",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "bot_d",
+      "label": "接触直径",
+      "value": 4.4,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss",
+      "note": "pltRadius 2.2"
+     },
+     {
+      "key": "bot_h",
+      "label": "接触厚度",
+      "value": 1,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     }
+    ]
+   },
+   {
+    "name": "落在模型上的支撑",
+    "items": [
+     {
+      "key": "btm_shape",
+      "label": "接触形状",
+      "value": "圆锥",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "btm_d",
+      "label": "接触直径",
+      "value": 0.4,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "btm_depth",
+      "label": "接触深度",
+      "value": 0.2,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "btm_len",
+      "label": "连接长度",
+      "value": 2.4,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     }
+    ]
+   },
+   {
+    "name": "底座 Raft",
+    "items": [
+     {
+      "key": "raft",
+      "label": "启用 / 厚度",
+      "value": "是 / 0.4",
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "raft_off",
+      "label": "外扩偏移 / 斜边角",
+      "value": "2 mm / 60°",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "raft_hole",
+      "label": "排液孔",
+      "value": "开，孔半径 2 mm",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     }
+    ]
+   },
+   {
+    "name": "加强杆（横撑）",
+    "items": [
+     {
+      "key": "cross",
+      "label": "启用 / 直径 / 角度",
+      "value": "是 / 0.8 mm / 45°",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "cross_h",
+      "label": "起始高度 / 间隔",
+      "value": "2.5 / 2",
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     }
+    ]
+   },
+   {
+    "name": "自动支撑",
+    "items": [
+     {
+      "key": "auto_angle",
+      "label": "角度阈值",
+      "value": 60,
+      "unit": "°",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "auto_dist",
+      "label": "支撑间距",
+      "value": 2.5,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "auto_density",
+      "label": "密度",
+      "value": "70–80（生成后看间距≈2.5 mm 再调）",
+      "unit": "%",
+      "status": "未验证",
+      "source": "guide",
+      "note": "指南推测值"
+     },
+     {
+      "key": "auto_lowest",
+      "label": "孤岛/最低点加强间距",
+      "value": 1.2,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "auto_horiz",
+      "label": "水平面加强间距",
+      "value": 2.5,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "auto_border",
+      "label": "边缘偏移",
+      "value": 0.5,
+      "unit": "mm",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "auto_hollow",
+      "label": "空心内部加支撑",
+      "value": "关",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     },
+     {
+      "key": "auto_short",
+      "label": "过短支撑剔除",
+      "value": "< 0.5 mm 删除",
+      "unit": "",
+      "status": "未验证",
+      "source": "guide_pwss"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "capillary",
+  "name": "毛细支撑（Photon Workshop 预设）",
+  "applies_to": "原为 Anycubic Photon Mono M7 Pro 保存的支撑预设；接触头 0.25 mm，痕迹极小，适合面部/细节件",
+  "status_note": "数值直接读自 .cfgx；用在 P1 Max 上未验证。风险：大悬空面可能脱落（报告建议局部加中型支撑或密度 60–70%）",
+  "sections": [
+   {
+    "name": "顶部接触",
+    "items": [
+     {
+      "key": "tip_shape",
+      "label": "接触头形状编码",
+      "value": 1,
+      "unit": "",
+      "status": "已用于切片",
+      "source": "cfgx",
+      "note": "报告解读为 1=球形；形状编码含义来自分析报告的解读，未核对软件"
+     },
+     {
+      "key": "tip_d",
+      "label": "接触头直径",
+      "value": 0.25,
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "tip_depth",
+      "label": "嵌入深度",
+      "value": 0.3,
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "tip_up",
+      "label": "Tip 上/下端直径",
+      "value": "0.25 / 0.8",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "tip_len",
+      "label": "Tip 长度",
+      "value": 2.7,
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     }
+    ]
+   },
+   {
+    "name": "中柱",
+    "items": [
+     {
+      "key": "mid_d",
+      "label": "中柱直径（主/次）",
+      "value": "0.8 / 0.8",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "mid_angle",
+      "label": "最大连接角",
+      "value": 70.0,
+      "unit": "°",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "sp_d",
+      "label": "小支柱直径 / 接触直径",
+      "value": "0.3 / 0.2",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "sp_depth",
+      "label": "小支柱上/下接触深度",
+      "value": "0.25 / 0.2",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     }
+    ]
+   },
+   {
+    "name": "底部",
+    "items": [
+     {
+      "key": "bot_d",
+      "label": "底盘直径 / 厚度",
+      "value": "10.0 / 0.5",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "tail_d",
+      "label": "落模型接触直径 / 深度",
+      "value": "0.4 / 0.2",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     }
+    ]
+   },
+   {
+    "name": "底筏 Raft",
+    "items": [
+     {
+      "key": "raft_t",
+      "label": "厚度 / 高度",
+      "value": "0.4 / 0.5",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx",
+      "note": "大底面模型报告建议加厚到 0.6–0.8"
+     },
+     {
+      "key": "raft_a",
+      "label": "斜角 / 面积比",
+      "value": "30.0° / 100.0%",
+      "unit": "",
+      "status": "已用于切片",
+      "source": "cfgx"
+     }
+    ]
+   },
+   {
+    "name": "自动支撑",
+    "items": [
+     {
+      "key": "density",
+      "label": "支撑密度",
+      "value": 50.0,
+      "unit": "%",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "angle",
+      "label": "自动支撑角度",
+      "value": 60.0,
+      "unit": "°",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "tipdist",
+      "label": "接触点间距",
+      "value": 2.5,
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx",
+      "note": "悬臂 >20 mm 报告建议降到 1.5–2.0"
+     },
+     {
+      "key": "zlift",
+      "label": "支撑模式 Z 抬升",
+      "value": 5.0,
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "minlen",
+      "label": "最短支撑长度",
+      "value": 5.0,
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "cross",
+      "label": "横撑：启用 / 直径 / 宽度",
+      "value": "True / 0.8 / 4.0",
+      "unit": "",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "margin",
+      "label": "离边距 / 离模型距离",
+      "value": "0.5 / 0.6",
+      "unit": "mm",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "inshell",
+      "label": "内壳支撑",
+      "value": false,
+      "unit": "",
+      "status": "已用于切片",
+      "source": "cfgx",
+      "note": "关闭；密闭腔体要打孔"
+     },
+     {
+      "key": "avoidholes",
+      "label": "自动避孔",
+      "value": false,
+      "unit": "",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "adsorb",
+      "label": "吸附：直接/双点/小支柱/自动吸附",
+      "value": "True/True/True/True",
+      "unit": "",
+      "status": "已用于切片",
+      "source": "cfgx"
+     },
+     {
+      "key": "enh",
+      "label": "增强自动支撑模式",
+      "value": 3,
+      "unit": "",
+      "status": "已用于切片",
+      "source": "cfgx"
+     }
+    ]
+   }
+  ]
+ }
+]

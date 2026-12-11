@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>树脂参数库</title>
+<link rel="icon" href="/assets/icon_64.png">
+<style>
+:root{
+  --bg:#F4F5F8; --surface:#fff; --line:#E4E7EC; --line2:#EEF0F4; --text:#101828; --text2:#344054; --muted:#667085;
+  --side:#1C1A36; --side2:#26234A; --sidetext:#C9C6E8;
+  --acc:#6D28D9; --acc2:#7C3AED; --accbg:#F1EAFE;
+  --amber:#B45309; --amberbg:#FEF3C7; --amberline:#FCD34D;
+  --ok:#067647; --okbg:#DCFAE6; --off:#175CD3; --offbg:#D1E9FF; --bad:#B42318; --badbg:#FEE4E2;
+  --r:12px; --shadow:0 1px 2px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:14px/1.55 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;overflow:hidden}
+button{font:inherit;cursor:pointer}
+/* 侧栏 */
+aside{width:228px;flex:none;background:var(--side);color:var(--sidetext);display:flex;flex-direction:column;padding:20px 14px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px 22px}
+.brand img{width:42px;height:42px}
+.brand b{display:block;color:#fff;font-size:17px;letter-spacing:.5px}
+.brand span{font-size:11px;color:#8E8AB8;letter-spacing:.8px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:11px;background:none;border:0;color:var(--sidetext);padding:10px 12px;border-radius:9px;text-align:left;font-size:14px}
+nav button svg{width:18px;height:18px;flex:none;opacity:.8}
+nav button:hover{background:var(--side2);color:#fff}
+nav button.on{background:linear-gradient(90deg,#5B21B6,#7C3AED);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
+nav button.on svg{opacity:1}
+.side-foot{margin-top:auto;font-size:12px;color:#8E8AB8;padding:12px 8px 0;border-top:1px solid #2F2B57}
+.side-foot .n{color:#fff;font-size:20px;font-weight:600;display:block}
+.side-foot button{margin-top:10px;width:100%;background:var(--side2);border:1px solid #3A3566;color:var(--sidetext);padding:7px;border-radius:8px;font-size:12px}
+.side-foot button:hover{color:#fff}
+/* 主区 */
+main{flex:1;min-width:0;overflow:auto;padding:26px 32px 40px}
+.page{max-width:1280px;margin:0 auto}
+.ptitle{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+.ptitle h1{font-size:22px;margin:0;font-weight:600}
+.ptitle span{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.hide{display:none!important}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:500}
+input,select,textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc2);box-shadow:0 0 0 3px #EBE0FD}
+textarea{resize:vertical;min-height:72px}
+.btn{border:1px solid #D0D5DD;background:#fff;color:var(--text2);padding:8px 14px;border-radius:8px;font-weight:500}
+.btn:hover{background:#F9FAFB}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:#5B21B6}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--bad);background:var(--badbg)}
+.muted{color:var(--muted)} .small{font-size:12px}
+/* 标签 */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 8px;border-radius:20px;white-space:nowrap;font-weight:500}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-已用于切片,.t-成功{background:var(--okbg);color:var(--ok)}
+.t-厂商官方{background:var(--offbg);color:var(--off)}
+.t-未验证,.t-部分失败{background:var(--amberbg);color:var(--amber)}
+.t-失败{background:var(--badbg);color:var(--bad)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+/* 参数档切换 */
+.ptabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ptab{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:left;min-width:220px;box-shadow:var(--shadow)}
+.ptab b{display:block;font-size:14px;font-weight:600}
+.ptab span{font-size:12px;color:var(--muted)}
+.ptab.on{border-color:var(--acc2);background:var(--accbg);box-shadow:0 0 0 1px var(--acc2)}
+/* 概要 */
+.hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:16px}
+.hero h2{font-size:18px;margin:0 0 4px}
+.verify{flex:none;text-align:right}
+.verify .big{font-size:26px;font-weight:700;line-height:1.1}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,#D0D5DD)}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-size:22px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px}
+.tile .a{font-size:11.5px;color:var(--amber);min-height:17px}
+.callout{border:1px solid var(--amberline);background:#FFFBEB;border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.callout.ok{border-color:#ABEFC6;background:#F6FEF9}
+.callout ul{margin:4px 0 0;padding-left:18px} .callout li{margin:2px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+details.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+details.sec summary{list-style:none;padding:12px 18px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary::after{content:"▾";color:var(--muted);transition:transform .15s}
+details.sec:not([open]) summary::after{transform:rotate(-90deg)}
+details.sec summary .cnt{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px;margin-right:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line2)}
+th{font-size:12px;color:var(--muted);font-weight:500;background:#FAFAFB;border-top:1px solid var(--line)}
+td.v{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.v small{font-weight:400;color:var(--muted)}
+.note{font-size:12.5px;color:var(--text2)}
+.alt{font-size:12px;color:var(--muted);margin-top:2px}
+.alt b{color:var(--amber)}
+.src{font-size:11.5px;color:#98A2B3;margin-top:2px}
+.side h3{font-size:13px;margin:0 0 8px;color:var(--text2)}
+.side ol,.side ul{margin:0;padding-left:18px;font-size:13px} .side li{margin:4px 0}
+.ts{font-size:13px} .ts div{padding:7px 0;border-top:1px solid var(--line2)} .ts div:first-child{border-top:0}
+.ts b{display:block;font-weight:600;color:var(--text2)}
+/* 记录 */
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.form .span2{grid-column:span 2} .form .span4{grid-column:1/-1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #D0D5DD;background:#fff;border-radius:20px;padding:5px 12px;font-size:13px;color:var(--text2)}
+.chip.on{background:var(--badbg);border-color:#FDA29B;color:var(--bad)}
+.seg{display:inline-flex;border:1px solid #D0D5DD;border-radius:9px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 18px;border-left:1px solid #D0D5DD;color:var(--text2)}
+.seg button:first-child{border-left:0}
+.seg button.on[data-v=成功]{background:var(--okbg);color:var(--ok);font-weight:600}
+.seg button.on[data-v=部分失败]{background:var(--amberbg);color:var(--amber);font-weight:600}
+.seg button.on[data-v=失败]{background:var(--badbg);color:var(--bad);font-weight:600}
+.parsed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;background:#F9F5FF;border:1px solid #E9D7FE;border-radius:10px;padding:12px 16px;font-size:13px;margin-top:12px}
+.parsed b{display:block;font-size:15px;overflow-wrap:anywhere}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumb{position:relative;width:96px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#F2F4F7}
+.thumb img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.thumb button{position:absolute;top:3px;right:3px;border:0;background:rgba(16,24,40,.6);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1}
+.hthumbs img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin:4px 4px 0 0;cursor:pointer}
+.toast{position:fixed;right:24px;bottom:24px;background:#101828;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;max-width:520px}
+.toast.show{opacity:1;transform:none} .toast.err{background:var(--bad)}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+.tblwrap{max-height:calc(100vh - 230px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tblwrap th{position:sticky;top:0;z-index:1}
+@media (max-width:1150px){.tiles{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="/assets/icon_64.png" alt=""><div><b>树脂参数库</b><span>RESIN · SLICER</span></div></div>
+  <nav id="nav">
+    <button data-t="q" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>查询推荐</button>
+    <button data-t="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>记录打印</button>
+    <button data-t="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>打印历史</button>
+    <button data-t="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16M8 4v4l-3 12M16 4v4l3 12M12 4v16"/></svg>支撑参数</button>
+    <button data-t="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>ELEGOO 官方表</button>
+  </nav>
+  <div class="side-foot">打印记录<span class="n" id="cnt">0</span><button id="opendata" class="hide" onclick="pyapi('open_data_dir')">打开数据文件夹</button></div>
+</aside>
+
+<main>
+<!-- 查询 -->
+<section class="page" id="t-q">
+  <div class="ptitle"><h1>查询推荐</h1><span>按机器 + 树脂找参数，附带你的历史打印结果</span></div>
+  <div class="card">
+    <div class="row">
+      <label class="fld">机器<input id="qm" value="P1 Max" list="dl-m" style="width:220px"></label>
+      <label class="fld">树脂<input id="qr" value="ABS" list="dl-r" style="width:220px"></label>
+      <label class="fld">层厚<select id="ql"><option value="">全部</option><option>0.05</option><option>0.03</option></select></label>
+      <label class="fld">颜色<input id="qc" placeholder="可空，如 黑" style="width:120px"></label>
+      <button class="btn pri" onclick="query()">查询</button>
+    </div>
+    <div class="legend">
+      <span><span class="tag t-已用于切片">已用于切片</span> 在你导出的切片文件里用过（不等于打印成功）</span>
+      <span><span class="tag t-厂商官方">厂商官方</span> 机器规格或厂商表</span>
+      <span><span class="tag t-未验证">未验证</span> 只来自指南推算/转述</span>
+    </div>
+  </div>
+  <div id="qout"></div>
+</section>
+
+<!-- 记录 -->
+<section class="page hide" id="t-log">
+  <div class="ptitle"><h1>记录打印</h1><span>选切片文件可自动读出参数</span></div>
+  <div class="card">
+    <h2>切片文件</h2>
+    <div class="row">
+      <label class="fld" style="flex:1">.pp1m 路径<input id="lf" placeholder="G:\模型.pp1m"></label>
+      <button class="btn pywv hide" onclick="pickSlice()">选择文件…</button>
+      <button class="btn pri" onclick="parsePP()">读取参数</button>
+    </div>
+    <div id="lparsed"></div>
+  </div>
+  <div class="card">
+    <h2>打印信息</h2>
+    <div class="form">
+      <label class="fld">日期<input id="ld" type="date"></label>
+      <label class="fld span2">参数档<select id="lp"><option value="">自动匹配（按机器 / 树脂 / 层厚 / 颜色）</option></select></label>
+      <label class="fld">模型 / 件名<input id="lmod"></label>
+      <label class="fld">机器<input id="lm" value="Anycubic Photon P1 Max"></label>
+      <label class="fld">树脂<input id="lr" value="ELEGOO ABS-Like 3.0+"></label>
+      <label class="fld">颜色<input id="lc" placeholder="灰 / 白 / 黑…"></label>
+      <label class="fld">室温 ℃<input id="lt" type="number" step="0.5"></label>
+      <label class="fld">层厚 mm<input id="ll" type="number" step="0.01"></label>
+      <label class="fld">正常曝光 s<input id="le" type="number" step="0.1"></label>
+      <label class="fld">底层曝光 s<input id="lb" type="number" step="0.5"></label>
+      <div class="fld">结果<div class="seg" id="lres"><button data-v="成功" class="on">成功</button><button data-v="部分失败">部分失败</button><button data-v="失败">失败</button></div></div>
+      <div class="fld span4" id="reasonbox">失败原因（可多选）<div class="chips" id="lreasons"></div></div>
+      <label class="fld span2">备注<textarea id="lnote" placeholder="比如：左手支撑断了，第 300 层附近"></textarea></label>
+      <div class="fld span2">照片
+        <div class="row"><button class="btn pywv hide" onclick="pickPhotos()">添加照片…</button>
+          <input id="lphin" placeholder="或粘贴图片路径后回车" style="flex:1"></div>
+        <div class="thumbs" id="lthumbs"></div>
+      </div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:10px"><button class="btn pri" onclick="savePrint()">保存记录</button><button class="btn" onclick="resetForm()">清空</button></div>
+  </div>
+</section>
+
+<!-- 历史 -->
+<section class="page hide" id="t-h">
+  <div class="ptitle"><h1>打印历史</h1><span id="hsum"></span></div>
+  <div class="card" style="padding:12px 16px"><div class="row">
+    <label class="fld">结果<select id="hf" onchange="loadHistory()"><option value="">全部</option><option>成功</option><option>部分失败</option><option>失败</option></select></label>
+    <label class="fld">搜索<input id="hq" placeholder="模型 / 备注 / 原因" oninput="loadHistory()"></label>
+  </div></div>
+  <div class="card" style="padding:0;overflow:hidden" id="hout"></div>
+</section>
+
+<!-- 支撑 -->
+<section class="page hide" id="t-s">
+  <div class="ptitle"><h1>支撑参数</h1><span>两套预设：常规件 / 细节件</span></div>
+  <div class="ptabs" id="stabs"></div>
+  <div id="sout"></div>
+</section>
+
+<!-- ELEGOO -->
+<section class="page hide" id="t-e">
+  <div class="ptitle"><h1>ELEGOO 官方参数表</h1><span>2026-10-15 版，2998 行；没有 P1 Max，作同类机型参考</span></div>
+  <div class="card" style="padding:12px 16px"><div class="row">
+    <label class="fld">机型<input id="em" placeholder="如 Saturn 4" oninput="debounce(elegoo)"></label>
+    <label class="fld">树脂<input id="er" value="ABS-Like 3.0 +" oninput="debounce(elegoo)"></label>
+    <span class="small muted" style="padding-bottom:8px">速度 mm/min；“3+4” 表示两段抬升距离</span>
+  </div></div>
+  <div id="eout"></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<datalist id="dl-m"></datalist><datalist id="dl-r"></datalist>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tag = s => `<span class="tag t-${esc(s)}">${esc(s)}</span>`;
+const api = async (u, body) => {
+  const r = await fetch(u, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
+};
+const toast = (t, err) => { const el = $('toast'); el.textContent = t; el.className = 'toast show' + (err ? ' err' : ''); clearTimeout(el._t); el._t = setTimeout(() => el.className = 'toast', 3200); };
+let META = {}, SOURCES = {}, QRES = null, CUR = 0, SUPS = [], SCUR = 0, PHOTOS = [], RESULT = '成功', REASONSEL = new Set(), EXTRA = {};
+let _db; const debounce = f => { clearTimeout(_db); _db = setTimeout(f, 250); };
+
+/* 桌面版接口（pywebview） */
+const HAS_PY = () => !!(window.pywebview && window.pywebview.api);
+const pyapi = (fn, ...a) => HAS_PY() ? window.pywebview.api[fn](...a) : Promise.resolve(null);
+window.addEventListener('pywebviewready', () => document.querySelectorAll('.pywv,#opendata').forEach(x => x.classList.remove('hide')));
+const photoUrl = p => '/photo?p=' + encodeURIComponent(p);
+async function openPhoto(p) { if (HAS_PY()) { if (!await pyapi('open_path', p)) toast('找不到文件：' + p, true); } else window.open(photoUrl(p)); }
+
+/* 导航 */
+function go(t) {
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 't-' + t));
+  if (t === 'h') loadHistory(); if (t === 's') supports(); if (t === 'e') elegoo();
+}
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.t));
+
+/* 查询 */
+const srcLabel = s => (SOURCES[s] || {}).label || s;
+function itemsTable(items) {
+  return `<table><tr><th style="width:24%">参数</th><th style="width:20%">值</th><th style="width:11%">状态</th><th>说明 / 其他来源</th></tr>` +
+    items.map(i => `<tr><td>${esc(i.label)}</td><td class="v">${esc(i.value)} <small>${esc(i.unit)}</small></td><td>${tag(i.status)}</td>
+      <td>${i.note ? `<div class="note">${esc(i.note)}</div>` : ''}
+      ${(i.alternatives||[]).map(a => `<div class="alt">另一来源：<b>${esc(a.value)}</b> ${tag(a.status)} ${esc(a.note||'')}</div>`).join('')}
+      <div class="src">来源：${esc(srcLabel(i.source))}</div></td></tr>`).join('') + `</table>`;
+}
+const findItem = (p, k) => { for (const s of p.sections) for (const i of s.items) if (i.key === k) return i; };
+const STATUS_C = {'已用于切片':'#17B26A','厂商官方':'#2E90FA','未验证':'#F79009'};
+function tile(label, i, fmt) {
+  if (!i) return '';
+  const v = fmt ? fmt(i) : `${esc(i.value)}<small>${esc(i.unit)}</small>`;
+  const a = (i.alternatives || [])[0];
+  return `<div class="tile" style="--c:${STATUS_C[i.status]||'#D0D5DD'}" title="${esc(i.label)}：${esc(i.status)}"><div class="k">${esc(label)}</div><div class="v">${v}</div>
+    <div class="a">${a ? `另：${esc(a.value)}（${esc(a.status)}）` : ''}</div></div>`;
+}
+function recRows(rs, withDel) {
+  if (!rs.length) return `<div class="empty">还没有记录</div>`;
+  return `<table><tr><th>日期</th><th>结果</th><th>模型</th><th>参数</th><th>原因 / 备注</th><th>照片</th>${withDel?'<th></th>':''}</tr>` + rs.map(r => `<tr>
+    <td style="white-space:nowrap">${esc(r.date)}</td><td>${tag(r.result)}</td><td>${esc(r.model||'—')}<div class="src">${esc(r.machine||'')} · ${esc(r.resin||'')}</div></td>
+    <td class="small" style="white-space:nowrap">${esc(r.layer_height??'—')} mm<br>曝光 ${esc(r.exposure??'—')} s · 底 ${esc(r.bottom_exposure??'—')} s${r.color?'<br>'+esc(r.color):''}${r.room_temp?' · '+esc(r.room_temp)+'℃':''}</td>
+    <td>${(r.reasons||[]).map(x => `<span class="tag t-失败" style="margin:0 4px 4px 0">${esc(x)}</span>`).join('')}<div class="note">${esc(r.note||'')}</div>${r.slice_file?`<div class="src">${esc(r.slice_file)}</div>`:''}</td>
+    <td class="hthumbs">${(r.photos||[]).map(p => `<img src="${photoUrl(p)}" title="${esc(p)}" onclick='openPhoto(${JSON.stringify(p)})' onerror="this.style.opacity=.3">`).join('')}</td>
+    ${withDel?`<td><button class="btn ghost sm" onclick="delPrint(${r.id})">删除</button></td>`:''}</tr>`).join('') + `</table>`;
+}
+
+async function query() {
+  const p = new URLSearchParams({machine:$('qm').value, resin:$('qr').value, layer:$('ql').value, color:$('qc').value});
+  QRES = await api('/api/recommend?' + p); SOURCES = QRES.sources; CUR = 0; renderQ();
+}
+function renderQ() {
+  const d = QRES; let h = '';
+  if (!d.results.length) { h += `<div class="card empty">没有匹配的本地参数档。下面是 ELEGOO 官方表里的同树脂参考。</div>`; }
+  else {
+    h += `<div class="ptabs">` + d.results.map((r, i) => `<button class="ptab ${i===CUR?'on':''}" onclick="CUR=${i};renderQ()"><b>${esc(r.profile.variant)}</b>
+      <span>${r.history.total ? `打印 ${r.history.total} 次 · 成功 ${r.history.success}` : '尚无打印记录'}</span></button>`).join('') + `</div>`;
+    const r = d.results[CUR], p = r.profile, hs = r.history;
+    h += `<div class="card"><div class="hero"><div><h2>${esc(p.machine)} + ${esc(p.resin)}</h2><div class="muted">${esc(p.variant)} · ${esc(p.slicer)}</div>
+      <div class="note" style="margin-top:6px">${esc(p.summary)}</div></div>
+      <div class="verify"><div class="small muted">打印验证</div><div class="big" style="color:${hs.success?'var(--ok)':'var(--amber)'}">${hs.success} / ${hs.total}</div><div class="small muted">成功 / 总次数</div></div></div>
+      <div class="tiles">
+        ${tile('层厚', findItem(p,'zthick'))}
+        ${tile('正常曝光', findItem(p,'exposure'))}
+        ${tile('底层曝光', findItem(p,'bott_time'))}
+        ${tile('过渡层', findItem(p,'transition'), i => esc(String(i.value).split('/')[0]))}
+        ${tile('普通层抬升（近膜）', findItem(p,'norm_seg_near'), i => { const m = String(i.value).match(/抬 ([\d.]+)/); return (m?m[1]:'')+'<small>mm/min</small>'; })}
+        ${tile('抗锯齿', findItem(p,'anti'))}
+      </div>
+      <div class="callout ${hs.success?'ok':''}"><b>历史参考</b><ul>${r.hints.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      <div class="grid2"><div>
+        ${p.sections.map((s, i) => `<details class="sec" ${i>=2?'open':''}><summary>${esc(s.name)}<span class="cnt">${s.items.length} 项</span></summary>${itemsTable(s.items)}</details>`).join('')}
+        ${hs.records.length ? `<details class="sec" open><summary>这套参数的打印记录<span class="cnt">${hs.records.length} 条</span></summary>${recRows(hs.records)}</details>` : ''}
+      </div>
+      <div class="side">
+        <div class="card"><h3>首次上机校准</h3><ol>${p.calibration.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        <div class="card"><h3>默认支撑</h3><div class="small">${p.default_support==='qq_dage'?'qq大哥支撑（常规件）；面部等细节件可用毛细支撑':esc(p.default_support)}</div>
+          <button class="btn sm" style="margin-top:8px" onclick="go('s')">查看支撑参数 →</button></div>
+        <div class="card"><h3>常见问题对照</h3><div class="ts">${d.troubleshooting.map(t => `<div><b>${esc(t.symptom)}</b>${esc(t.fix)}</div>`).join('')}</div></div>
+        <div class="card"><h3>读不了的资料</h3><ul class="small">${(META.unreadable||[]).map(u => `<li><code>${esc(u.path)}</code><br><span class="muted">${esc(u.reason)}</span></li>`).join('')}</ul></div>
+      </div></div>`;
+  }
+  if (d.elegoo_reference.length) {
+    h += `<details class="sec"><summary>ELEGOO 官方表：同树脂其他机型<span class="cnt">${d.elegoo_reference.length} 组，仅参考</span></summary><table><tr><th>机型</th><th>颜色</th><th>底层 s</th><th>曝光 s</th><th>层厚</th><th>抬升 mm</th><th>抬升速度</th><th>回程速度</th><th>停顿 s</th></tr>` +
+      d.elegoo_reference.map(e => `<tr><td>${esc(e.machine)}</td><td class="small">${esc(e.colors.join(' / '))}</td><td>${esc(e.bottom_exposure_s)}</td><td class="v">${esc(e.exposure_s)}</td><td>${esc(e.layer_mm)}</td><td>${esc(e.lift_mm)}</td><td>${esc(e.lift_speed_mm_min)}</td><td>${esc(e.retract_speed_mm_min)}</td><td>${esc(e.rest_after_retract_s)}</td></tr>`).join('') + `</table></details>`;
+  }
+  $('qout').innerHTML = h;
+}
+
+/* 支撑 */
+async function supports() {
+  if (!Object.keys(SOURCES).length) SOURCES = (await api('/api/recommend')).sources;
+  if (!SUPS.length) SUPS = await api('/api/supports');
+  $('stabs').innerHTML = SUPS.map((s, i) => `<button class="ptab ${i===SCUR?'on':''}" onclick="SCUR=${i};supports()"><b>${esc(s.name)}</b><span>${esc(s.applies_to).slice(0,30)}…</span></button>`).join('');
+  const s = SUPS[SCUR];
+  $('sout').innerHTML = `<div class="card"><h2>${esc(s.name)}</h2><div class="muted">${esc(s.applies_to)}</div></div>
+    <div class="callout">${esc(s.status_note)}</div>
+    ${s.sections.map(x => `<details class="sec" open><summary>${esc(x.name)}<span class="cnt">${x.items.length} 项</span></summary>${itemsTable(x.items)}</details>`).join('')}`;
+}
+
+/* 记录 */
+async function pickSlice() { const r = await pyapi('pick_files', 'slice', false); if (r && r.length) { $('lf').value = r[0]; parsePP(); } }
+async function pickPhotos() { const r = await pyapi('pick_files', 'photo', true); (r||[]).forEach(addPhoto); }
+function addPhoto(p) { p = p.trim().replace(/^"|"$/g, ''); if (p && !PHOTOS.includes(p)) { PHOTOS.push(p); renderThumbs(); } }
+function renderThumbs() {
+  $('lthumbs').innerHTML = PHOTOS.map((p, i) => `<div class="thumb" title="${esc(p)}"><img src="${photoUrl(p)}" onclick='openPhoto(${JSON.stringify(p)})' onerror="this.style.opacity=.2"><button onclick="PHOTOS.splice(${i},1);renderThumbs()">×</button></div>`).join('');
+}
+$('lphin').addEventListener('keydown', e => { if (e.key === 'Enter') { addPhoto(e.target.value); e.target.value = ''; } });
+document.querySelectorAll('#lres button').forEach(b => b.onclick = () => { RESULT = b.dataset.v; document.querySelectorAll('#lres button').forEach(x => x.classList.toggle('on', x === b)); $('reasonbox').style.opacity = RESULT === '成功' ? .45 : 1; });
+
+async function parsePP() {
+  const path = $('lf').value.trim().replace(/^"|"$/g, ''); if (!path) return toast('先填切片文件路径', true);
+  try {
+    const s = await api('/api/parse_pp1m', {path}); EXTRA = s;
+    $('lm').value = s.machine; $('ll').value = s.layer_height; $('le').value = s.exposure; $('lb').value = s.bottom_exposure;
+    if (/ABS/i.test(s.resin_preset)) $('lr').value = 'ELEGOO ABS-Like 3.0+';
+    if (!$('lmod').value) $('lmod').value = path.split(/[\\/]/).pop().split('.stl')[0].replace(/\.pp1m$/i, '');
+    $('lparsed').innerHTML = `<div class="parsed">
+      <div><span class="muted">机器</span><b>${esc(s.machine)}</b></div><div><span class="muted">层厚 / 层数</span><b>${s.layer_height} mm · ${s.layer_count} 层</b></div>
+      <div><span class="muted">曝光 / 底层</span><b>${s.exposure} s / ${s.bottom_exposure} s</b></div><div><span class="muted">抗锯齿 / 过渡层</span><b>${s.anti_alias} / ${s.transition_layers}</b></div>
+      <div><span class="muted">预计时间</span><b>${Math.floor(s.print_time_min/60)} 小时 ${s.print_time_min%60} 分</b></div><div><span class="muted">体积</span><b>${s.volume_ml} ml</b></div>
+      <div class="span2" style="grid-column:span 2"><span class="muted">树脂预设</span><b style="font-size:13px">${esc(s.resin_preset)}</b></div></div>`;
+    toast('已读取切片参数');
+  } catch (e) { toast('读取失败：' + e.message, true); }
+}
+const num = v => v === '' ? '' : Number(v);
+async function savePrint() {
+  const rec = {...EXTRA, date:$('ld').value, profile_id:$('lp').value, machine:$('lm').value, resin:$('lr').value, color:$('lc').value,
+    layer_height:num($('ll').value), exposure:num($('le').value), bottom_exposure:num($('lb').value), model:$('lmod').value,
+    room_temp:num($('lt').value), result:RESULT, reasons:RESULT === '成功' ? [] : [...REASONSEL], photos:[...PHOTOS], note:$('lnote').value,
+    slice_file:$('lf').value.trim().replace(/^"|"$/g, '')};
+  if (RESULT !== '成功' && !rec.reasons.length && !rec.note) return toast('失败记录请至少选一个原因或写备注', true);
+  try { const r = await api('/api/prints', rec); toast(`已保存记录 #${r.id}`); resetForm(); refreshCount(); }
+  catch (e) { toast('保存失败：' + e.message, true); }
+}
+function resetForm() {
+  ['lf','lmod','lnote','lc','lt','lphin'].forEach(i => $(i).value = ''); $('lparsed').innerHTML = ''; EXTRA = {}; PHOTOS = []; renderThumbs();
+  REASONSEL.clear(); document.querySelectorAll('#lreasons .chip').forEach(c => c.classList.remove('on'));
+  $('ld').value = new Date().toLocaleDateString('sv');
+}
+
+/* 历史 */
+async function loadHistory() {
+  const all = (await api('/api/prints')).sort((a, b) => (b.date||'').localeCompare(a.date||'') || b.id - a.id);
+  const f = $('hf').value, q = $('hq').value.trim();
+  const rs = all.filter(r => (!f || r.result === f) && (!q || JSON.stringify([r.model, r.note, r.reasons]).includes(q)));
+  const ok = all.filter(r => r.result === '成功').length;
+  $('hsum').textContent = all.length ? `共 ${all.length} 次，成功 ${ok} 次（${Math.round(ok / all.length * 100)}%）` : '';
+  $('hout').innerHTML = all.length ? recRows(rs, true) : `<div class="empty">还没有打印记录<br><button class="btn pri" style="margin-top:12px" onclick="go('log')">记录第一次打印</button></div>`;
+}
+async function delPrint(id) { if (!confirm(`删除记录 #${id}？此操作不能撤销。`)) return; await api('/api/prints/delete', {id}); loadHistory(); refreshCount(); }
+async function refreshCount() { $('cnt').textContent = (await api('/api/prints')).length; }
+
+/* ELEGOO */
+async function elegoo() {
+  const rs = await api('/api/elegoo?' + new URLSearchParams({machine:$('em').value, resin:$('er').value}));
+  $('eout').innerHTML = `<div class="small muted" style="margin-bottom:8px">${rs.length} 行${rs.length===500?'（只显示前 500 行，请缩小筛选）':''}</div><div class="tblwrap"><table><tr><th>机型</th><th>树脂</th><th>颜色</th><th>底层 s</th><th>曝光 s</th><th>层厚</th><th>抬升 mm</th><th>抬升速度</th><th>回程速度</th><th>停顿 s</th></tr>` +
+    rs.map(e => `<tr><td>${esc(e.machine)}${e.note?`<div class="src">${esc(e.note)}</div>`:''}</td><td>${esc(e.resin)}</td><td>${esc(e.color)}</td><td>${esc(e.bottom_exposure_s)}</td><td class="v">${esc(e.exposure_s)}</td><td>${esc(e.layer_mm)}</td><td>${esc(e.lift_mm)}</td><td>${esc(e.lift_speed_mm_min)}</td><td>${esc(e.retract_speed_mm_min)}</td><td>${esc(e.rest_after_retract_s)}</td></tr>`).join('') + '</table></div>';
+}
+
+/* 初始化 */
+(async () => {
+  META = await api('/api/meta');
+  $('cnt').textContent = META.prints;
+  $('dl-m').innerHTML = META.machines.map(m => `<option value="${esc(m)}">`).join('');
+  $('dl-r').innerHTML = META.resins.map(m => `<option value="${esc(m)}">`).join('');
+  $('lp').innerHTML += META.profiles.map(p => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join('');
+  $('lreasons').innerHTML = META.reasons.map(r => `<button class="chip" data-v="${esc(r)}">${esc(r)}</button>`).join('');
+  document.querySelectorAll('#lreasons .chip').forEach(c => c.onclick = () => { c.classList.toggle('on'); c.classList.contains('on') ? REASONSEL.add(c.dataset.v) : REASONSEL.delete(c.dataset.v); });
+  $('reasonbox').style.opacity = .45;
+  $('ld').value = new Date().toLocaleDateString('sv');
+  if (HAS_PY()) document.querySelectorAll('.pywv,#opendata').forEach(x => x.classList.remove('hide'));
+  query();
+})();
+</script>
+</body>
+</html>

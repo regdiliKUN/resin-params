@@ -1,0 +1,8 @@
+build/
+dist/
+sources/
+__pycache__/
+*.pyc
+data/*.bak*
+data/*.tmp
+diag_*.txt
